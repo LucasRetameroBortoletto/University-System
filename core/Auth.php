@@ -1,0 +1,5 @@
+<?php
+
+//Verificação de autenticação
+
+
