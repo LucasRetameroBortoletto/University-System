@@ -1,0 +1,66 @@
+<?php
+
+class userService 
+{
+    public function cadastrarAluno($dados)
+    {
+        $erros = [];
+        $success = "";
+        $error_db = "";
+        extract($dados);
+        //validando nome
+        if(mb_strlen($name) < 4 || mb_strlen($name) > 120)
+        {
+            $erros[] = "Adicione um nome válido (min: 4 caracteres, max:120)";
+        }elseif(preg_match("/[^\p{L}\s'-]/u" , $name))// Permite apenas letras (com acento), espaços, hífen e apóstrofo
+        {   
+             $erros[] = "Caracteres inválidos em nome";
+        }
+        //validando email
+        if($email === '')
+        {
+            $erros[] = "Campo email é obrigatorio";
+        }elseif(mb_strlen($email) > 255)
+        {
+            $erros[] = "Tamanho em email inválido";
+        }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL))
+        {
+            $erros[] = "Fomato de email inválido";
+        }elseif((new userModel())->checkEmail($email))
+        {
+            $erros[] = "Este email já está cadastrado";
+        }
+
+        //validando senha
+        if(mb_strlen($password) < 4)
+        {
+            $erros[] = "Senha precisa ter o minímo 4 caracteres";
+        }elseif(mb_strlen($password) > 255)
+        {
+            $erros[] = "Senha pode ter ao maximo 255 caracteres";
+        }
+
+        //Cadastradando usuario
+        if(empty($erros))
+        {   
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            try
+            {
+                (new userModel())->registerStudent($name,$email,$hash);
+                $success = "Conta criada com sucesso faça login para continuar";
+            }catch (PDOException $e)
+            {
+                $error_db = "Erro:". $e->getMessage();
+            }
+        }
+
+        $result = [
+            "erros" => $erros,
+            "success" => "$success",
+            "error_db" => $error_db
+
+        ];
+
+        return $result;
+    }
+}

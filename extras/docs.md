@@ -46,3 +46,13 @@
 ---
 - Podem cadastrar professores
 - Podem cadastrar materias/cursos
+
+
+
+### Rotas (anotações)
+
+# User
+
+## Login (geral) -> /user/login 
+
+## cadastro (estudante) -> /user/cadastro

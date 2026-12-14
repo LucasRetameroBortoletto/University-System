@@ -8,7 +8,7 @@
 <body>
     <h1>University system</h1>
     
-    <?php $this->carregarViewNoTemplate($nomeDaView, $dados=array()) ?>
+    <?php $this->carregarViewNoTemplate($nomeDaView, $dados) ?>
 
 </body>
 </html>
