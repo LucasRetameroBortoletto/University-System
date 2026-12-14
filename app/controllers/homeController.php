@@ -23,6 +23,9 @@ class homeController extends Controller
     public function admin()
     {
         unset($_SESSION['success']);
+
+
+        $this->carregarTemplate('/home/admin');
     }
 
 }

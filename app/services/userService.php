@@ -2,7 +2,103 @@
 
 class userService 
 {
-    public function cadastrarAluno($dados)
+    public function cadastrarStudent($dados)
+    {
+        $erros = [];
+        $success = "";
+        $error_db = "";
+        extract($dados);
+        $user_role = 'student';
+        //validando nome
+        if(mb_strlen($name) < 4 || mb_strlen($name) > 120)
+        {
+            $erros[] = "Adicione um nome válido (min: 4 caracteres, max:120)";
+        }elseif(preg_match("/[^\p{L}\s'-]/u" , $name))// Permite apenas letras (com acento), espaços, hífen e apóstrofo
+        {   
+             $erros[] = "Caracteres inválidos em nome";
+        }
+        //validando email
+        if($email === '')
+        {
+            $erros[] = "Campo email é obrigatorio";
+        }elseif(mb_strlen($email) > 255)
+        {
+            $erros[] = "Tamanho em email inválido";
+        }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL))
+        {
+            $erros[] = "Fomato de email inválido";
+        }elseif((new userModel())->userInfo($email))
+        {
+            $erros[] = "Este email já está cadastrado";
+        }
+
+        //validando senha
+        if(mb_strlen($password) < 4)
+        {
+            $erros[] = "Senha precisa ter o minímo 4 caracteres";
+        }elseif(mb_strlen($password) > 255)
+        {
+            $erros[] = "Senha pode ter ao maximo 255 caracteres";
+        }
+
+        //Cadastradando usuario
+        if(empty($erros))
+        {   
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            try
+            {
+                (new userModel())->register($name,$email,$hash,$user_role);
+                $success = "Conta criada com sucesso faça login para continuar";
+            }catch (PDOException $e)
+            {
+                $error_db = "Erro:". $e->getMessage();
+            }
+        }
+
+        $result = [
+            "erros" => $erros,
+            "success" => "$success",
+            "error_db" => $error_db
+
+        ];
+
+        return $result;
+    }
+
+
+    //Login 
+    public function login($dados)
+    {
+        $erros = [];
+        $success = [];
+        extract($dados);
+        if((new userModel())->userInfo($email))
+        {
+            $userDados = (new userModel())->userInfo($email);
+
+            if(!password_verify($password, $userDados['password']))
+            {
+                $erros[] = "Email ou senha incorretos";
+            }else
+            {
+                $success = true;
+                $_SESSION['user_info'] = $userDados;
+            }
+        }else 
+        {
+            $erros[] = "Email ou senha incorretos";
+        }
+
+        $result = [
+            "user_role"=>$userDados['user_role'] ?? '',
+            "erros"=>$erros,
+            "success"=>$success
+        ];
+        return $result;
+
+    }
+
+    public function cadastrarAdmin($dados)
     {
         $erros = [];
         $success = "";
@@ -26,7 +122,7 @@ class userService
         }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL))
         {
             $erros[] = "Fomato de email inválido";
-        }elseif((new userModel())->checkEmail($email))
+        }elseif((new userModel())->userInfo($email))
         {
             $erros[] = "Este email já está cadastrado";
         }
@@ -40,13 +136,19 @@ class userService
             $erros[] = "Senha pode ter ao maximo 255 caracteres";
         }
 
+        //validando option/select
+        if($user_role === 'select')
+        {
+            $erros[] = "Selecione um tipo de conta";
+        }
+
         //Cadastradando usuario
         if(empty($erros))
         {   
             $hash = password_hash($password, PASSWORD_DEFAULT);
             try
             {
-                (new userModel())->registerStudent($name,$email,$hash);
+                (new userModel())->register($name,$email,$hash,$user_role);
                 $success = "Conta criada com sucesso faça login para continuar";
             }catch (PDOException $e)
             {
@@ -62,36 +164,5 @@ class userService
         ];
 
         return $result;
-    }
-
-
-    public function loginAluno($dados)
-    {
-        $erros = [];
-        $success = [];
-        extract($dados);
-        if((new userModel())->checkEmail($email))
-        {
-            $userDados = (new userModel())->userInfo($email);
-
-            if(!password_verify($password, $userDados['password']))
-            {
-                $erros[] = "Email ou senha incorretos";
-            }else
-            {
-                $success = true;
-            }
-        }else 
-        {
-            $erros[] = "Email ou senha incorretos";
-        }
-
-        $result = [
-            "user_role"=>$userDados['user_role'],
-            "erros"=>$erros,
-            "success"=>$success
-        ];
-        return $result;
-
     }
 }

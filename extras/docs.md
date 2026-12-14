@@ -49,10 +49,25 @@
 
 
 
-### Rotas (anotações)
+### Rotas (anotações) --> Os dados do usuario ficam salvos em session user_info, salvas após o login
 
 # User
 
-## Login (geral) -> /user/login 
+## Login (geral) -> /user/login --Diferenciação de niveis (check)-- Complete
 
-## cadastro (estudante) -> /user/cadastro --- C
+## cadastro (estudante) -> /user/cadastro --- Complete
+
+## cadastroAdmin --> /user/cadastroAdmin
+
+
+# Home
+
+## Index -> url vazia (tela padrão site) ---- Complete
+
+## student -> /home/student/
+
+## professor -> /home/professor/
+
+## admin -> /home/admin
+
+

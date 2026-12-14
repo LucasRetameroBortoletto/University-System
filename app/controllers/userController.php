@@ -1,6 +1,4 @@
 <?php
-
-
 class userController extends Controller
 {
     private $service;
@@ -21,12 +19,11 @@ class userController extends Controller
         $password = $_POST['password'] ?? '';
         $password = trim($password);
         $erros = [];
-        $success = '';
 
         if($_SERVER['REQUEST_METHOD'] === 'POST')
         {
             $dados = ["email"=>$email,"password"=>$password];
-            $result = $this->service->loginAluno($dados); //chama services
+            $result = $this->service->login($dados); //chama services trazendo os dados do usuario
 
             if(isset($result['erros']))
             {
@@ -65,11 +62,11 @@ class userController extends Controller
         $password = $_POST['password'] ?? '';
         $erros = [];
 
-        $dados = ["email" => $email, "name" => $name, "password" => $password];
+        $dados = ["email" => $email, "name" => $name, "password" => $password,];
         if($_SERVER['REQUEST_METHOD'] === 'POST')
         {
             //chamando metodo em services
-            $result = $this->service->cadastrarAluno($dados);
+            $result = $this->service->cadastrarStudent($dados);
 
             if(!empty($result['erros']))
             {
@@ -97,6 +94,50 @@ class userController extends Controller
         $this->carregarTemplate('/user/cadastro', $dadosView);
     }
 
+    public function cadastroAdmin()
+    {
+        $name = $_POST['name'] ?? '';
+        $name = trim($name);
+        $email = $_POST['email'] ?? '';
+        $email = trim($email);
+        $password = $_POST['password'] ?? '';
+        $user_role = $_POST['user_role'] ?? '';
 
+        //input tipo de conta, admin ou professor
+
+        $erros = [];
+
+        $dados = ["email" => $email, "name" => $name, "password" => $password, "user_role"=>$user_role];
+        if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            //chamando metodo em services
+            $result = $this->service->cadastrarAdmin($dados);
+
+            if(!empty($result['erros']))
+            {
+                $erros = $result['erros'];
+            }
+            if(!empty($result['success']))
+            {
+                $_SESSION['success'] = $result['success'];
+                header("Location: /user/login");
+                exit();
+            }
+            if(!empty($result['error_db']))
+            {
+                header("Location: /error/error_db");
+                $_SESSION['error_db'] = $result['error_db'];
+                exit();
+            }
+        }
+
+        $dadosView = [
+            "erros" => $erros,
+            "name" => $name,
+            "email"=>$email
+        ];
+
+        $this->carregarTemplate('/user/cadastroAdmin', $dadosView);
+    }
 
 }

@@ -10,27 +10,28 @@ class userModel
         $this->conn = Database::getConexao();
     }
 
-    public function checkEmail($email): bool
-    {
-        $sql = "SELECT email FROM users WHERE email = :email";
-        $stmt = $this->conn->prepare($sql);
-        $stmt -> bindParam(":email",$email);
-        $stmt -> execute();
-        $check = $stmt -> fetch(PDO::FETCH_COLUMN);
-        return (bool) $check;
-    }
+    // public function checkEmail($email): bool
+    // {
+    //     $sql = "SELECT email FROM users WHERE email = :email";
+    //     $stmt = $this->conn->prepare($sql);
+    //     $stmt -> bindParam(":email",$email);
+    //     $stmt -> execute();
+    //     $check = $stmt -> fetch(PDO::FETCH_COLUMN);
+    //     return (bool) $check;
+    // }
 
-    public function registerStudent($name,$email,$hash): void
+    public function register($name,$email,$hash,$user_role): void
     {
-        $sql = "INSERT INTO users (name,email,password) VALUES(:name,:email,:password)";
+        $sql = "INSERT INTO users (name,email,password,user_role) VALUES(:name,:email,:password,:user_role)";
         $stmt = $this->conn->prepare($sql);
         $stmt -> bindParam(":name",$name);
         $stmt -> bindParam(":email",$email);
         $stmt -> bindParam(":password",$hash);
+        $stmt -> bindParam(":user_role",$user_role);
         $stmt -> execute();
     }
 
-    public function userInfo($email): array
+    public function userInfo($email): array | bool
     {
         $sql = "SELECT name,email,password,user_role FROM users WHERE email=:email";
         $stmt = $this->conn->prepare($sql);
