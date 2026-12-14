@@ -29,6 +29,16 @@ class userModel
         $stmt -> bindParam(":password",$hash);
         $stmt -> execute();
     }
+
+    public function userInfo($email): array
+    {
+        $sql = "SELECT name,email,password,user_role FROM users WHERE email=:email";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bindParam(":email",$email);
+        $stmt->execute();
+        $userInfo = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $userInfo;
+    }
     
 
 

@@ -55,4 +55,4 @@
 
 ## Login (geral) -> /user/login 
 
-## cadastro (estudante) -> /user/cadastro
+## cadastro (estudante) -> /user/cadastro --- C

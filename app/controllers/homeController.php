@@ -10,4 +10,19 @@ class homeController extends Controller
 
     }
 
+    public function student()
+    {
+        unset($_SESSION['success']);
+    }
+
+    public function professor()
+    {
+        unset($_SESSION['success']);
+    }
+
+    public function admin()
+    {
+        unset($_SESSION['success']);
+    }
+
 }

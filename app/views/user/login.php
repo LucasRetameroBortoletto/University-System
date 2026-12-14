@@ -7,11 +7,19 @@
 </head>
 <body>
     <h2>Faça login para continuar</h2>
+    <?php if(isset($erros)): ?>
+        <?php foreach($erros as $e): ?>
+            <p> <?= htmlspecialchars($e); ?> </p>
+        <?php endforeach; ?>
+    <?php endif; ?>
+
     <form action="/user/login" method="POST">
         <label for="email">Email: </label>
         <input type="email" name="email" required>
         <label for="password">Senha: </label>
         <input type="password" name="password" required>
+
+        <button type="submit">Entrar</button>
     </form>
 </body>
 </html>

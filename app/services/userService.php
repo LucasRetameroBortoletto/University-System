@@ -63,4 +63,35 @@ class userService
 
         return $result;
     }
+
+
+    public function loginAluno($dados)
+    {
+        $erros = [];
+        $success = [];
+        extract($dados);
+        if((new userModel())->checkEmail($email))
+        {
+            $userDados = (new userModel())->userInfo($email);
+
+            if(!password_verify($password, $userDados['password']))
+            {
+                $erros[] = "Email ou senha incorretos";
+            }else
+            {
+                $success = true;
+            }
+        }else 
+        {
+            $erros[] = "Email ou senha incorretos";
+        }
+
+        $result = [
+            "user_role"=>$userDados['user_role'],
+            "erros"=>$erros,
+            "success"=>$success
+        ];
+        return $result;
+
+    }
 }

@@ -16,6 +16,44 @@ class userController extends Controller
     public function login()
     {
 
+        $email = $_POST['email'] ?? '';
+        $email = trim($email);
+        $password = $_POST['password'] ?? '';
+        $password = trim($password);
+        $erros = [];
+        $success = '';
+
+        if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            $dados = ["email"=>$email,"password"=>$password];
+            $result = $this->service->loginAluno($dados); //chama services
+
+            if(isset($result['erros']))
+            {
+                $erros = $result['erros'];
+            }
+            if(($result['success'] ?? false) === true)
+            {
+                //dependendo do login o usuario sera redirecionado para uma tela home diferente user/professor/admin
+                $users = ['student', 'professor', 'admin'];
+                foreach($users as $u)
+                {
+                    if($result['user_role'] === "{$u}")
+                    {
+                        header("Location: /home/{$u}");
+                        $_SESSION['success'] = "Login realizado com sucesso";
+                        exit();
+                    }
+
+                }
+            }
+        }
+
+            $dadosView = [
+                "email" => $email,
+                "erros" => $erros
+            ];
+            $this->carregarTemplate('/user/login', $dadosView);
     }
 
     public function cadastro()
