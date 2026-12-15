@@ -74,7 +74,6 @@ class userController extends Controller
             }
             if(!empty($result['success']))
             {
-                $_SESSION['success'] = $result['success'];
                 header("Location: /user/login");
                 exit();
             }
@@ -101,11 +100,10 @@ class userController extends Controller
         $email = $_POST['email'] ?? '';
         $email = trim($email);
         $password = $_POST['password'] ?? '';
-        $user_role = $_POST['user_role'] ?? '';
-
-        //input tipo de conta, admin ou professor
+        $user_role = $_POST['user_role'] ?? ''; //input tipo de conta, admin ou professor
 
         $erros = [];
+        $success = '';
 
         $dados = ["email" => $email, "name" => $name, "password" => $password, "user_role"=>$user_role];
         if($_SERVER['REQUEST_METHOD'] === 'POST')
@@ -119,8 +117,7 @@ class userController extends Controller
             }
             if(!empty($result['success']))
             {
-                $_SESSION['success'] = $result['success'];
-                header("Location: /user/login");
+                $success = "Conta criada com sucesso";
                 exit();
             }
             if(!empty($result['error_db']))
@@ -132,6 +129,7 @@ class userController extends Controller
         }
 
         $dadosView = [
+            "success"=>$success,
             "erros" => $erros,
             "name" => $name,
             "email"=>$email

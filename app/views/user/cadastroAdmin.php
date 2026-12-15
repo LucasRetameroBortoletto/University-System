@@ -12,6 +12,9 @@
             <p><strong><?= htmlspecialchars($e); ?></strong></p>
         <?php endforeach; ?>
     <?php endif; ?>
+    <?php if(isset($success)): ?>
+            <p><strong><?= htmlspecialchars($success); ?></strong></p>
+    <?php endif; ?>
 
     <form action="/user/cadastroAdmin" method="POST">
         <label for="name">Nome: </label>

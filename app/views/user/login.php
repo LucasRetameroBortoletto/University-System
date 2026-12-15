@@ -21,5 +21,9 @@
 
         <button type="submit">Entrar</button>
     </form>
+
+    <a href="/user/cadastro">Cadastrar</a>
+    <br>
+    <a href="/home/index">voltar|home</a>
 </body>
 </html>

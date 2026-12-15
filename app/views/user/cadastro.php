@@ -25,5 +25,8 @@
 
         <button type="submit">Salvar</button>
     </form>
+    <a href="/home/index">Home</a>
+    <br>
+    <a href="/user/login">Logar</a>
 </body>
 </html>

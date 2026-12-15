@@ -9,7 +9,8 @@
     <h2>Painel administrador</h2>
     <nav>
         <ul>
-            <li><a href="/user/cadastroProfessor">cadastro professor</a></li>
+            <li><a href="/user/cadastroAdmin">cadastro professor</a></li>
+            <li><a href="/course/criarCurso">Criar curso</a></li>
         </ul>
     </nav>
 </body>
