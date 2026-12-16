@@ -39,9 +39,7 @@ class Core
                 //se algo ainda existir na url, oque sobra apenas pode ser os parametros
                 $parametros = $url[0];
             }
-
-
-
+            
         }else 
         {
             //rota padrão caso o usuario nao digite nada na URL

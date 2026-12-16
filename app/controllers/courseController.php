@@ -50,8 +50,6 @@ class courseController extends Controller
             }
 
         }
-
-
         $professors = $this->userService->getProfessores();
 
         $dadosView = [ 
@@ -65,5 +63,11 @@ class courseController extends Controller
         $this->carregarTemplate('/course/criarCurso', $dadosView);
     }
 
+
+    public function exibirCursos()
+    {
+        $dados = $this->courseService->getCursos();
+        $this->carregarTemplate('/course/exibirCursos', ["dados"=>$dados]);
+    }
 
 }

@@ -11,6 +11,7 @@
         <ul>
             <li><a href="/user/cadastroAdmin">cadastro professor</a></li>
             <li><a href="/course/criarCurso">Criar curso</a></li>
+            <li><a href="/course/exibirCursos">Ver cursos cadastrados</a></li>
         </ul>
     </nav>
 </body>

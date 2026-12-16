@@ -95,6 +95,11 @@ class courseService
 
     }
 
+    public function getCursos(): array //retorna todos os cursos, chave e valor 
+    {
+        return $this->courseModel->findAll();
+    }
+
     
 
 }

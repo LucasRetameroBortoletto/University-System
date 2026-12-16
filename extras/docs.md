@@ -72,6 +72,10 @@
 
 # Course 
 
-## criarCurso -> /course/criarCurso --- NN
+## criarCurso -> /course/criarCurso --- Complete
+
+## Relatorio de cursos -> /course/exibirCursos -- Complete
+
+## Editar cursos -> /course/editar -- DEVING
 
 

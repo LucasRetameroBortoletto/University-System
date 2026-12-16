@@ -34,4 +34,14 @@ class courseModel
     }
 
 
+    public function findAll(): array
+    {
+        $sql = "SELECT c.*, u.name AS professor_name FROM courses AS c LEFT JOIN users AS u ON c.professor_id = u.id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $courses = $stmt-> fetchAll(PDO::FETCH_ASSOC);
+        return $courses;
+    }
+
+
 }
