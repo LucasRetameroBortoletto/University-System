@@ -57,7 +57,7 @@
 
 ## cadastro (estudante) -> /user/cadastro --- Complete
 
-## cadastroAdmin --> /user/cadastroAdmin
+## cadastroAdmin --> /user/cadastroAdmin --- Complete
 
 
 # Home
@@ -69,5 +69,9 @@
 ## professor -> /home/professor/
 
 ## admin -> /home/admin
+
+# Course 
+
+## criarCurso -> /course/criarCurso --- NN
 
 

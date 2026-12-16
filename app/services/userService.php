@@ -165,4 +165,16 @@ class userService
 
         return $result;
     }
+
+    public function getProfessores(): array
+    {
+        $professores = (new userModel())->findByrole('professor');
+        return $professores;
+    }
+
+    public function getUsersById($id): array | bool //apenas id,nome,user_role
+    {
+        $user = (new userModel())->findById($id);
+        return $user;
+    }
 }

@@ -36,5 +36,7 @@
 
         <button type="submit">Salvar</button>
     </form>
+
+    <a href="/home/admin">Voltar|home</a>
 </body>
 </html>

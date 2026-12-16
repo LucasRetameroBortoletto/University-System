@@ -118,7 +118,7 @@ class userController extends Controller
             if(!empty($result['success']))
             {
                 $success = "Conta criada com sucesso";
-                exit();
+                $name='';$email='';
             }
             if(!empty($result['error_db']))
             {

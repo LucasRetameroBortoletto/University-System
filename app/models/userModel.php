@@ -41,6 +41,25 @@ class userModel
         return $userInfo;
     }
     
+    public function findByRole($user_role): array
+    {
+        $sql = "SELECT id, name FROM users WHERE user_role = :user_role";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindParam(":user_role", $user_role);
+        $stmt->execute();
+        $users = $stmt -> fetchAll(PDO::FETCH_ASSOC);
+        Return $users;
+    }
+
+    public function findById($id): array | bool
+    {
+        $sql = "SELECT id,name,user_role FROM users WHERE id=:id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bindParam(":id", $id);
+        $stmt -> execute();
+        $user= $stmt->fetch(PDO::FETCH_ASSOC);
+        return $user;
+    }
 
 
 }
