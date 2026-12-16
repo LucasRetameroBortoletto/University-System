@@ -21,7 +21,7 @@ class courseController extends Controller
         $max_students = $_POST['max_students'] ?? '';
         trim($max_students);
         $description = $_POST['description'] ?? '';
-        trim($description);
+        trim($description); 
         $professor_select = $_POST['professor_select'] ?? '';
 
         $erros=[];
@@ -40,6 +40,7 @@ class courseController extends Controller
             if(!empty($result['success']))
             {
                 $success = $result['success'];
+                $name_course='';$max_students='';$description='';
             }
             if(!empty($result['error_db']))
             {
@@ -53,15 +54,15 @@ class courseController extends Controller
 
         $professors = $this->userService->getProfessores();
 
-        $dados = [
+        $dadosView = [ 
             "professors"=>$professors,
             "erros"=>$erros,
             "success"=>$success,
             "name_course"=>$name_course,
             "max_students"=>$max_students, 
-            "description"=>$description,
+            "description"=>$description
         ];
-        $this->carregarTemplate('/course/criarCurso', $dados);
+        $this->carregarTemplate('/course/criarCurso', $dadosView);
     }
 
 

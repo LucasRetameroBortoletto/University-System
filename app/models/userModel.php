@@ -61,5 +61,16 @@ class userModel
         return $user;
     }
 
+    public function findFreeProfessors(): array //traz apenas usuarios do tipo 'professor' e que não possuem um id na tabela courses, indicando assim que eles nestão livres para lecionar (OBS: programa aceita apenas um curso por professor / aluno)
+    {
+        $sql = "SELECT u.id, u.name FROM users AS u WHERE user_role = 'professor'
+        AND NOT EXISTS (
+        SELECT 1 FROM courses AS c WHERE c.professor_id = u.id)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $users = $stmt -> fetchAll(PDO::FETCH_ASSOC);
+        Return $users;
+    }
+
 
 }

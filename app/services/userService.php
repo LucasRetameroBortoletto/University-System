@@ -2,6 +2,12 @@
 
 class userService 
 {
+    private $userModel;
+
+    public function __construct()
+    {
+        $this->userModel = new userModel();
+    }
     public function cadastrarStudent($dados)
     {
         $erros = [];
@@ -27,7 +33,7 @@ class userService
         }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL))
         {
             $erros[] = "Fomato de email inválido";
-        }elseif((new userModel())->userInfo($email))
+        }elseif($this->userModel->userInfo($email))
         {
             $erros[] = "Este email já está cadastrado";
         }
@@ -47,7 +53,7 @@ class userService
             $hash = password_hash($password, PASSWORD_DEFAULT);
             try
             {
-                (new userModel())->register($name,$email,$hash,$user_role);
+                $this->userModel->register($name,$email,$hash,$user_role);
                 $success = "Conta criada com sucesso faça login para continuar";
             }catch (PDOException $e)
             {
@@ -72,9 +78,9 @@ class userService
         $erros = [];
         $success = [];
         extract($dados);
-        if((new userModel())->userInfo($email))
+        if($this->userModel->userInfo($email))
         {
-            $userDados = (new userModel())->userInfo($email);
+            $userDados = $this->userModel->userInfo($email);
 
             if(!password_verify($password, $userDados['password']))
             {
@@ -122,7 +128,7 @@ class userService
         }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL))
         {
             $erros[] = "Fomato de email inválido";
-        }elseif((new userModel())->userInfo($email))
+        }elseif($this->userModel->userInfo($email))
         {
             $erros[] = "Este email já está cadastrado";
         }
@@ -148,7 +154,7 @@ class userService
             $hash = password_hash($password, PASSWORD_DEFAULT);
             try
             {
-                (new userModel())->register($name,$email,$hash,$user_role);
+                $this->userModel->register($name,$email,$hash,$user_role);
                 $success = "Conta criada com sucesso faça login para continuar";
             }catch (PDOException $e)
             {
@@ -168,13 +174,13 @@ class userService
 
     public function getProfessores(): array
     {
-        $professores = (new userModel())->findByrole('professor');
+        $professores = $this->userModel->findFreeProfessors();
         return $professores;
     }
 
     public function getUsersById($id): array | bool //apenas id,nome,user_role
     {
-        $user = (new userModel())->findById($id);
+        $user = $this->userModel->findById($id);
         return $user;
     }
 }

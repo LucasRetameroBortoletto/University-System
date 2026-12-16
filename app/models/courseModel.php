@@ -29,7 +29,7 @@ class courseModel
         $stmt -> bindParam(":name_course",$name_course);
         $stmt -> bindParam(":max_students",$max_students);
         $stmt -> bindParam(":description",$description);
-        $stmt -> bindParam(":professor_id",$professor_select);
+        $stmt -> bindParam(":professor_id",$professor_select, $professor_select === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
         $stmt -> execute();
     }
 

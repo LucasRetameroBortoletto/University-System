@@ -8,9 +8,7 @@
 <body>
     <h2>Criação de cursos</h2>
     <?php if(isset($success)): ?>
-        <?php foreach($success as $s): ?>
-            <p><?= htmlspecialchars($s); ?></p>
-        <?php endforeach; ?>
+            <p><?= htmlspecialchars($success); ?></p>
     <?php endif; ?>
 
     <?php if(isset($erros)): ?>
@@ -27,11 +25,11 @@
         <input type="number" name="max_students" id="max_students" value="<?= htmlspecialchars($max_students); ?>" required>
         <br><br>
         <label for="description">Descrição: </label>
-        <textarea name="description" id="description" value="<?= htmlspecialchars($description); ?>"></textarea required>
+        <textarea name="description" id="description"><?= htmlspecialchars($description);?></textarea>
         
         <label for="role">Selecione o professor: </label>
             <select name="professor_select">
-                <option value="select">Selecione um professor</option >
+                <option value='select'>Selecione um professor</option>
                 
                 <?php if(!empty($professors)): ?>
                     <?php foreach($professors as $p): ?>
@@ -42,5 +40,6 @@
         
             <button type="submit">Criar</button>
     </form>
+    <a href="/home/admin">Voltar|home</a>
 </body>
 </html>
