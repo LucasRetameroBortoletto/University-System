@@ -9,10 +9,11 @@ class courseService
         $this->userModel = new userModel();
         $this->courseModel = new courseModel();
     }
-    public function criarCurso($dados)
-    {
 
-        $erros=[];$error_db='';$success=''; 
+    //usado para validar os campos prenchidos em criar e atualizar cursos
+    public function verificaCampos($dados, $idAtual = null)
+    {
+        $erros=[];
         extract($dados);
 
         if($name_course === '')
@@ -29,7 +30,8 @@ class courseService
         {
             $erros[] = "Nome curso não pode ter mais de 120 caracteres";
         }
-        if($this->courseModel->courseInfo($name_course))
+        $cursoExistente = $this->courseModel->findByName($name_course);
+        if($cursoExistente && ($idAtual === null || (int) $cursoExistente['id'] !== (int) $idAtual))
         {
             $erros[] = "Este curso já existe !!";
         }
@@ -40,7 +42,7 @@ class courseService
             $erros[] = "O campo descrição deve estar prenchido";
         }elseif(mb_strlen($description) > 1500)
         {
-            $erros[] = "Descrição não pode ter mais de 120 caracteres";
+            $erros[] = "Descrição não pode ter mais de 1500 caracteres";
         }
 
         
@@ -53,16 +55,13 @@ class courseService
             $erros[]="Apenas números inteiros são permitidos em limite de estudantes";
         }
 
-        if($professor_select === 'select')
-        {
-            $dados['professor_select'] = null;
-        }else
+        if($professor_select !== null) //Este é limpo antes da chamada da função
         {
             if(filter_var($professor_select, FILTER_VALIDATE_INT) === false || $professor_select < 1)
-        {
+            {
             $erros[] = "ID de professor inválido (type: (int))";
-        }else
-        {   
+            }else
+            {   
             $userDados=$this->userModel->findById($professor_select);
             if($userDados == false)
             {
@@ -71,15 +70,29 @@ class courseService
             {
                 $erros[] = "Apenas professores podem ser adicionados a um curso";
             }
+            }
+        
         }
+        return $erros;
+
+
+    }
+    public function criarCurso($dados)
+    {
+        $erros = []; $error_db = ''; $success = '';
+        if($dados['professor_select'] === 'select') //para caso nenhum professor seja selecionado
+        {
+            $dados['professor_select'] = null;
         }
+
+        $erros = $this->verificaCampos($dados);
         
 
         if(empty($erros))
         {
             try {
                 $this->courseModel->createCourse($dados);
-                $success = "Curso criado com sucesso, Curso: {$name_course}";
+                $success = "Curso criado com sucesso, Curso: {$dados['name_course']}";
             } catch (PDOException $e)
             {
                 $error_db = "Erro: {$e->getMessage()}";
@@ -95,7 +108,71 @@ class courseService
 
     }
 
-    public function getCursos(): array //retorna todos os cursos, chave e valor 
+
+    //EDIÇÃO DE CURSO --> When method request == post 
+    public function editarCurso($dados)
+    {
+        $erros = []; $error_db = ''; $success = '';
+        if($dados['professor_select'] === 'select') //para caso nenhum professor seja selecionado (vinculado);
+        {
+            $dados['professor_select'] = null;
+        }
+        $erros = $this->verificaCampos($dados, $dados['id']);
+
+        if(empty($erros))
+        {
+            try {
+                $this->courseModel->updateCourse($dados);
+                $success = "Curso editado com sucesso, Curso: {$dados['name_course']}";
+            } catch (PDOException $e)
+            {
+                $error_db = "Erro: {$e->getMessage()}";
+            }
+        }
+
+        $result = [
+            "erros"=>$erros,
+            "error_db"=>$error_db,
+            "success"=>$success
+        ];
+        return $result;
+
+    }
+
+
+//EDIÇAO DE CURSO --> carrega as informações dos inputs ao abrira a pagina..Declara erro caso falhe nas chegagens dos IDs
+    public function getCursoById($id): array
+    {
+        $erroId = [];
+        $curso=$this->courseModel->findById($id);
+
+        if(!filter_var($id, FILTER_VALIDATE_INT))
+        {
+            $erroId[] = "Tipo de id inválido";
+        }else 
+        {   
+            
+            if($curso === false)
+            {
+                $erroId[] = "Não foi possivel encontrar o ID";
+            }
+        }
+
+        if(empty($erroId))
+        {
+            return $curso;
+
+        }else
+        {
+            $result = [
+                "erroId"=>$erroId
+            ];
+            return $result;
+        
+        }   
+    }
+
+        public function getCursos(): array //retorna todos os cursos, chave e valor 
     {
         return $this->courseModel->findAll();
     }

@@ -17,7 +17,7 @@ class courseController extends Controller
     public function criarCurso()
     {
         $name_course = $_POST['name_course'] ?? '';
-        trim($name_course);
+        $name_course = trim($name_course);
         $max_students = $_POST['max_students'] ?? '';
         trim($max_students);
         $description = $_POST['description'] ?? '';
@@ -68,6 +68,81 @@ class courseController extends Controller
     {
         $dados = $this->courseService->getCursos();
         $this->carregarTemplate('/course/exibirCursos', ["dados"=>$dados]);
+    }
+
+    public function editarCurso($id)
+    {
+        $dadosView = [];
+        $erros = [];
+
+        if($_SERVER['REQUEST_METHOD'] === 'GET') //Ao carregar a página
+        {
+            //validação do ID e captura de dados para pre prenchimento ao abrir a tela de edição
+            $dados=$this->courseService->getCursoById($id);
+            extract($dados);
+
+            $professors = $this->userService->getProfessores(); //traz apenas professores que não possuem nenhum vinculo
+
+                $dadosView = [
+                    "name_course"=>$name_course ?? '',
+                    "description"=>$description ?? '',
+                    "max_students"=>$max_students ?? '',
+                    "professors"=>$professors ?? '',
+                    "professor_name"=>$professor_name ?? '',
+                    "professor_id"=>$professor_id ?? '',
+                    "erroId"=>$erroId ?? ''
+              ];
+            
+        }
+
+
+
+        //Quando usuario envia o formulario, quando botão é pressionado
+        if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            $name_course = $_POST['name_course'] ?? '';
+            $name_course = trim($name_course);
+            $max_students = $_POST['max_students'] ?? '';
+            trim($max_students);
+            $description = $_POST['description'] ?? '';
+            trim($description); 
+            $professor_select = $_POST['professor_select'] ?? '';
+
+
+            $dados = ["id"=>$id, "name_course"=>$name_course, "max_students"=>$max_students, "description"=>$description,"professor_select"=>$professor_select];
+
+            $result = ($this->courseService->editarCurso($dados));
+
+            if(!empty($result['erros']))
+            {
+                $erros = $result['erros'];
+            }
+            if(!empty($result['success']))
+            {
+                $success = $result['success'];
+                $name_course='';$max_students='';$description='';
+            }
+            if(!empty($result['error_db']))
+            {
+                header("Location: /error/error_db");
+                $_SESSION['error_db'] = $result['error_db'];
+                exit();
+            }
+
+            $professors = $this->userService->getProfessores(); //traz apenas professores que não possuem nenhum vinculo
+
+            $dadosView = [ 
+            "professors"=>$professors,
+            "erros"=>$erros,
+            "success"=>$success ?? '',
+            "name_course"=>$name_course,
+            "max_students"=>$max_students, 
+            "description"=>$description
+        ];
+
+        }
+
+        $this->carregarTemplate('/course/editarCurso', $dadosView);
     }
 
 }

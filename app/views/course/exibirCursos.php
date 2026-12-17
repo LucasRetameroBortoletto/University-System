@@ -14,6 +14,7 @@
             <?php $data = new DateTime($c['created_at']) ?>
         <h3> <?= htmlspecialchars($c['name_course']); ?> -- ID: <?= htmlspecialchars($c['id']);?></h3>
 
+    
             <?php if($c['professor_name'] === null):  ?>
                 <?php $c['professor_name']="--> Nenhum professor vinculado <--"; ?>
             <?php endif; ?>
@@ -21,7 +22,7 @@
 
         <p> Limite de estudantes: <?= htmlspecialchars($c['max_students']);?> ||  Criado em: <?= htmlspecialchars($data->format('d/m/Y H:i'))?></p>
         <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
-        <a href="/course/editar/<?= htmlspecialchars($c['id']);?>">Editar curso</a>
+        <a href="/course/editarCurso/<?= htmlspecialchars($c['id']);?>">Editar curso</a>
         <hr>
 
         <?php endforeach; ?>
