@@ -23,6 +23,7 @@
         <p> Limite de estudantes: <?= htmlspecialchars($c['max_students']);?> ||  Criado em: <?= htmlspecialchars($data->format('d/m/Y H:i'))?></p>
         <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
         <a href="/course/editarCurso/<?= htmlspecialchars($c['id']);?>">Editar curso</a>
+        <a href="/course/detalhesCurso/<?= htmlspecialchars($c['id']);?>">Ver curso completo</a>
         <hr>
 
         <?php endforeach; ?>

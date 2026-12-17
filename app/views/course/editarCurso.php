@@ -47,10 +47,10 @@
                      <?php endforeach; ?>
                 <?php endif; ?>
             </select>
-    <?php endif; ?>
-
             <button type="submit">Atualizar</button>
+        
     </form>
+    <?php endif; ?>
     <a href="/course/exibirCursos">Voltar para cursos</a>
     <br>
     <a href="/home/admin">Voltar para home</a>

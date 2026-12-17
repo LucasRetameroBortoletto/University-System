@@ -77,6 +77,8 @@ class courseService
 
 
     }
+
+    
     public function criarCurso($dados)
     {
         $erros = []; $error_db = ''; $success = '';

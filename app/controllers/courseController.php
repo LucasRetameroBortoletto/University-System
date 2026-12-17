@@ -144,4 +144,27 @@ class courseController extends Controller
         $this->carregarTemplate('/course/editarCurso', $dadosView);
     }
 
+
+    //Exibição completa dos cursos
+    public function detalhesCurso($id) 
+    {
+
+        if($_SERVER['REQUEST_METHOD'] === 'GET')
+        {
+            $dados=$this->courseService->getCursoById($id);
+
+            if(!empty($dados['erroId']))
+            {
+                $dadosView = [
+                    "erroId"=>$dados['erroId']
+                ];
+            }else 
+            {
+                $dadosView = $dados; //O método "template" fara a extração do primeiro nivel da array, o segundo, na propia view
+            }
+        }
+
+
+        $this->carregarTemplate('/course/detalhesCurso', $dadosView);
+    }
 }
