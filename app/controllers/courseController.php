@@ -120,7 +120,6 @@ class courseController extends Controller
             if(!empty($result['success']))
             {
                 $success = $result['success'];
-                $name_course='';$max_students='';$description='';
             }
             if(!empty($result['error_db']))
             {

@@ -131,6 +131,9 @@ class courseService
         }
 
         $result = [
+            "name_course"=>$dados['name_course'],
+            "max_students"=>$dados['max_students'],
+            "description"=>$dados['description'],
             "erros"=>$erros,
             "error_db"=>$error_db,
             "success"=>$success

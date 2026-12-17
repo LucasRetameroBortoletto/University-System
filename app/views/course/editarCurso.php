@@ -14,9 +14,7 @@
     <?php endif; ?>
 
     <?php if(!empty($success)): ?>
-        <?php foreach($success as $c): ?>
-            <p><?= htmlspecialchars($c); ?></p>
-        <?php endforeach; ?>
+            <p><?= htmlspecialchars($success); ?></p>
     <?php endif; ?>
 
 
