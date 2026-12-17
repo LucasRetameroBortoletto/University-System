@@ -167,4 +167,39 @@ class courseController extends Controller
 
         $this->carregarTemplate('/course/detalhesCurso', $dadosView);
     }
+
+    //metodo para excluir um curso, este não possui uma tela própia
+    public function excluirCurso()
+    {   
+        $erros = []; $success = '';
+        if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            //$id = $_POST['$id'] ?? '';
+            $id = $_POST['id'];
+            //verificando se o id enviado existe, reaproveitando o metodo usado para exibição dos cursos
+            $curso = $this->courseService->getCursoById($id);
+            if(empty($curso['erroId'])) //ID está correto
+            {
+                $this->courseService->deleteCurso($id);
+                $success = "Curso excluido com sucesso";
+            }else
+            {
+                $erros = $curso['erroId'];
+            }
+            
+        }else 
+        {
+            if($_SERVER['REQUEST_METHOD'] === 'GET')
+            {
+                $erros[] = "Para excluir um curso, acesse exibição e clique em excluir";
+            }
+        }
+
+        $dadosView = [
+            "erros"=>$erros, //erros decai em uma array por conta de erroId
+            "success"=>$success ?? ''
+        ];
+        $this->carregarTemplate('/course/excluirCurso', $dadosView);
+        
+    }
 }

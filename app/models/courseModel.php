@@ -66,4 +66,12 @@ class courseModel
         $stmt -> execute();
     }
 
+    public function delete($id): void 
+    {
+        $sql = "DELETE FROM courses WHERE id=:id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
+    }
+
 }

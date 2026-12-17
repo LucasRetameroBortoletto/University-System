@@ -11,7 +11,7 @@ class courseService
     }
 
     //usado para validar os campos prenchidos em criar e atualizar cursos
-    public function verificaCampos($dados, $idAtual = null)
+    public function verificaCampos($dados, $idAtual = null) //O id apenas é utilizado em edição, condicionais para {== , !== null [PARA O 'IDATUAL']}são utilizados como separação para cada caso (criação e edição); 
     {
         $erros=[];
         extract($dados);
@@ -149,13 +149,14 @@ class courseService
     public function getCursoById($id): array
     {
         $erroId = [];
-        $curso=$this->courseModel->findById($id);
+        
 
         if(!filter_var($id, FILTER_VALIDATE_INT))
         {
             $erroId[] = "Tipo de id inválido";
         }else 
         {   
+            $curso=$this->courseModel->findById($id);
             
             if($curso === false)
             {
@@ -177,10 +178,19 @@ class courseService
         }   
     }
 
-        public function getCursos(): array //retorna todos os cursos, chave e valor 
+    public function getCursos(): array //retorna todos os cursos, chave e valor,
+    //utilizado em relatorio [exibirCursos] 
     {
         return $this->courseModel->findAll();
     }
+
+    public function deleteCurso($id): void 
+    {
+
+        $this->courseModel->delete($id);
+    }
+
+
 
     
 

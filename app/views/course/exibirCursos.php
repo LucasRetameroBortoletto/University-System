@@ -7,6 +7,7 @@
 </head>
 <body>
     <h2>Relatório de cursos</h2>
+    <a href="/home/admin">Voltar Home</a>
     <br>
 
     <?php if(!empty($dados)): ?>
@@ -23,7 +24,12 @@
         <p> Limite de estudantes: <?= htmlspecialchars($c['max_students']);?> ||  Criado em: <?= htmlspecialchars($data->format('d/m/Y H:i'))?></p>
         <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
         <a href="/course/editarCurso/<?= htmlspecialchars($c['id']);?>">Editar curso</a>
+        <br>
         <a href="/course/detalhesCurso/<?= htmlspecialchars($c['id']);?>">Ver curso completo</a>
+        <form action="/course/excluirCurso" method="post">
+            <input type="hidden" name="id" value="<?= htmlspecialchars($c['id']); ?>">
+            <button type="submit" onclick="window.confirm('Deseja mesmo excluir esse curso?')">Excluir</button>
+        </form>
         <hr>
 
         <?php endforeach; ?>
