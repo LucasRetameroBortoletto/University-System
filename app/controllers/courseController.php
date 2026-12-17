@@ -174,14 +174,23 @@ class courseController extends Controller
         $erros = []; $success = '';
         if($_SERVER['REQUEST_METHOD'] === 'POST')
         {
-            //$id = $_POST['$id'] ?? '';
-            $id = $_POST['id'];
+            //Id vem do formulario em exibição de cursos
+            $id = $_POST['id'] ?? '';
             //verificando se o id enviado existe, reaproveitando o metodo usado para exibição dos cursos
             $curso = $this->courseService->getCursoById($id);
             if(empty($curso['erroId'])) //ID está correto
             {
-                $this->courseService->deleteCurso($id);
-                $success = "Curso excluido com sucesso";
+                //tratando PDOExcepetion, função retorna do try/catch
+                $result = $this->courseService->deleteCurso($id);
+                if(!empty($result['error_db']))
+                {
+                    header("Location: /error/error_db");
+                    $_SESSION['error_db'] = $result['error_db'];
+                    exit();
+                }else 
+                {
+                    $success = $result['success'];
+                }
             }else
             {
                 $erros = $curso['erroId'];

@@ -55,7 +55,7 @@ class courseService
             $erros[]="Apenas números inteiros são permitidos em limite de estudantes";
         }
 
-        if($professor_select !== null) //Este é limpo antes da chamada da função
+        if($professor_select !== null) //Este é limpo/tratado antes da chamada da função
         {
             if(filter_var($professor_select, FILTER_VALIDATE_INT) === false || $professor_select < 1)
             {
@@ -88,8 +88,11 @@ class courseService
         }
 
         $erros = $this->verificaCampos($dados);
-        
 
+
+
+        
+        //Quando erros resolvidos 
         if(empty($erros))
         {
             try {
@@ -119,8 +122,12 @@ class courseService
         {
             $dados['professor_select'] = null;
         }
-        $erros = $this->verificaCampos($dados, $dados['id']);
 
+        $erros = $this->verificaCampos($dados, $dados['id']);
+        
+
+        
+        //Para quando erros tratados
         if(empty($erros))
         {
             try {
@@ -184,10 +191,20 @@ class courseService
         return $this->courseModel->findAll();
     }
 
-    public function deleteCurso($id): void 
+    public function deleteCurso($id): array 
     {
-
-        $this->courseModel->delete($id);
+            try 
+            {
+                $this->courseModel->delete($id);
+                $success = "Curso excluido com sucesso";
+            } catch (PDOException $e)
+            {
+                $error_db = "Erro: {$e->getMessage()}";
+            }
+        return $result = [
+            "error_db"=>$error_db ?? '',
+            "success"=>$success ?? ''
+        ];
     }
 
 
