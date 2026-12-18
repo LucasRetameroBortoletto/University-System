@@ -28,7 +28,7 @@
         <a href="/course/detalhesCurso/<?= htmlspecialchars($c['id']);?>">Ver curso completo</a>
         <form action="/course/excluirCurso" method="post">
             <input type="hidden" name="id" value="<?= htmlspecialchars($c['id']); ?>">
-            <button type="submit" onclick="window.confirm('Deseja mesmo excluir esse curso?')">Excluir</button>
+            <button type="submit" onclick="return window.confirm('Deseja mesmo excluir esse curso?')">Excluir</button>
         </form>
         <hr>
 

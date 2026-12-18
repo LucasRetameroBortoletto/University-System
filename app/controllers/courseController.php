@@ -14,7 +14,7 @@ class courseController extends Controller
         $this->userService = new userService();
     }
 
-    public function criarCurso()
+    public function criarCurso() //Literalmente oque o nome diz, não tem erro
     {
         $name_course = $_POST['name_course'] ?? '';
         $name_course = trim($name_course);
@@ -60,14 +60,14 @@ class courseController extends Controller
             "max_students"=>$max_students, 
             "description"=>$description
         ];
-        $this->carregarTemplate('/course/criarCurso', $dadosView);
+        $this->carregarTemplate('/course_admin/criarCurso', $dadosView);
     }
 
 
     public function exibirCursos()
     {
         $dados = $this->courseService->getCursos();
-        $this->carregarTemplate('/course/exibirCursos', ["dados"=>$dados]);
+        $this->carregarTemplate('/course_admin/exibirCursos', ["dados"=>$dados]);
     }
 
     public function editarCurso($id)
@@ -141,7 +141,7 @@ class courseController extends Controller
 
         }
 
-        $this->carregarTemplate('/course/editarCurso', $dadosView);
+        $this->carregarTemplate('/course_admin/editarCurso', $dadosView);
     }
 
 
@@ -165,7 +165,7 @@ class courseController extends Controller
         }
 
 
-        $this->carregarTemplate('/course/detalhesCurso', $dadosView);
+        $this->carregarTemplate('/course_admin/detalhesCurso', $dadosView);
     }
 
     //metodo para excluir um curso, este não possui uma tela própia
@@ -208,7 +208,7 @@ class courseController extends Controller
             "erros"=>$erros, //erros decai em uma array por conta de erroId
             "success"=>$success ?? ''
         ];
-        $this->carregarTemplate('/course/excluirCurso', $dadosView);
+        $this->carregarTemplate('/course_admin/excluirCurso', $dadosView);
         
     }
 }

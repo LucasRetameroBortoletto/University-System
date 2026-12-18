@@ -82,7 +82,7 @@ class courseService
     public function criarCurso($dados)
     {
         $erros = []; $error_db = ''; $success = '';
-        if($dados['professor_select'] === 'select') //para caso nenhum professor seja selecionado
+        if($dados['professor_select'] === 'select') //para caso nenhum professor seja selecionado, se não o db reclama, pelo menos tem um tela especial para ele (se chegar nessa tela lascou {alegria})
         {
             $dados['professor_select'] = null;
         }
@@ -154,7 +154,7 @@ class courseService
 
 //EDIÇAO DE CURSO --> carrega as informações dos inputs ao abrira a pagina..Declara erro caso falhe nas chegagens dos IDs
     public function getCursoById($id): array
-    {
+    {//OBS: Sim essa á mesma função que checou o ID e que trouxe os dados do curso, que são usados em trecentos lugares diferentes. Alterar isso vai mexer em coisas que não quero voltar
         $erroId = [];
         
 
@@ -202,7 +202,7 @@ class courseService
                 $error_db = "Erro: {$e->getMessage()}";
             }
         return $result = [
-            "error_db"=>$error_db ?? '',
+            "error_db"=>$error_db ?? '', //é para funcionar não testei ainda, funcionou em todos os outros deve seguir o padrão 
             "success"=>$success ?? ''
         ];
     }

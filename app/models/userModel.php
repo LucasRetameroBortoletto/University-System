@@ -33,7 +33,7 @@ class userModel
 
     public function userInfo($email): array | bool
     {
-        $sql = "SELECT name,email,password,user_role FROM users WHERE email=:email";
+        $sql = "SELECT * FROM users WHERE email=:email";
         $stmt = $this->conn->prepare($sql);
         $stmt -> bindParam(":email",$email);
         $stmt->execute();
