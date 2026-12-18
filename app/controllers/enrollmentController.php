@@ -18,11 +18,11 @@ class enrollmentController extends Controller
         $dados = $this->courseService->getCursos(); //Exibição de cursos {Apenas mostra, usado para o usuario se matricular tambem}
 
         // bloqueando a opção de realizar matricula caso o usuario já estiver matriculado
-        $checkUser = $this->enrollService->getIfStudentInMatricula($_SESSION['user_info']['id']);
-        if($checkUser)
-        {
-            $hide_enroll_user = true ;
-        }
+        // $checkUser = $this->enrollService->getIfStudentInMatricula($_SESSION['user_info']['id']);
+        // if($checkUser)
+        // {
+        //     $hide_enroll_user = true ;
+        // }
         
 
         $dadosView = [
@@ -51,7 +51,7 @@ class enrollmentController extends Controller
             {   //Traz as informações da matricula incluindo o calculo de qtd de matriculas restantes
             //Isso aqui faz oque ta no comentario do metodo, adicionando a verificação para caso o usuário já estiver matriculado 
                 $matDados = $this->enrollService->getCountMatriculas($id_curso);
-                if($matDados['num_matriculas_restantes'] == 0)
+                if($matDados['num_matriculas_restantes'] <= 0)
                 {
                     $erros[] = "O numero max de matriculas já foi atingido";
                 }else

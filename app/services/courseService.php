@@ -4,10 +4,13 @@ class courseService
     private $userModel;
     private $courseModel;
 
+    private $enrollService;
+
     public function __construct()
     {
         $this->userModel = new userModel();
         $this->courseModel = new courseModel();
+        $this->enrollService = new enrollService();
     }
 
     //usado para validar os campos prenchidos em criar e atualizar cursos
@@ -124,8 +127,16 @@ class courseService
         }
 
         $erros = $this->verificaCampos($dados, $dados['id']);
-        
 
+        //Testando se o numero de matriculas maximo atendem a quantidade de alunos ja matriculados neste curso
+        $enroll_dados_now = $this->enrollService->getCountMatriculas($dados['id']); 
+        //buscando dados da matricula  atualmente
+        $num_matriculas_now = $enroll_dados_now['num_matriculas_atual'];
+        if($num_matriculas_now > $dados['max_students'])
+        {
+            $erros[] = "O numero de alunos ja matriculados ultrapassam o limite da tentativa de update -->Este deve ser maior que -->numero-atual: {$num_matriculas_now}";
+        }
+    
         
         //Para quando erros tratados
         if(empty($erros))

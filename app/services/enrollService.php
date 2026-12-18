@@ -4,17 +4,17 @@
 class enrollService
 {
     private $enrollModel;
-    private $courseService;
+    private $courseModel;
 
     public function __construct()
     {
         $this->enrollModel = new enrollmentModel();
-        $this->courseService = new courseService();
+        $this->courseModel = new courseModel();
     }
 
     public function getCountMatriculas($id_curso): array //In the end of the end esse metodo retorna todos os dados relacionado um numero a matriculas e aina faz a conta
     {
-        $courseDados=$this->courseService->getCursoById($id_curso);//Este método já faz a verficação se o ID está correto ou não. Aqui não é necessario tratar isso pois o propio controller cuida disso. Usando esta apenas para trazer os dados do curso.
+        $courseDados=$this->courseModel->findById($id_curso);// a verficação se o ID está correto ou não já foi feita no controller. Aqui não é necessario tratar isso pois o propio controller cuida disso. Usando esta apenas para trazer os dados do curso.
 
         $max_matriculas = $courseDados['max_students'];//qtd matriculas permitidas
 
