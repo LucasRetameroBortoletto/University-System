@@ -92,9 +92,6 @@ class courseService
 
         $erros = $this->verificaCampos($dados);
 
-
-
-        
         //Quando erros resolvidos 
         if(empty($erros))
         {
@@ -216,6 +213,11 @@ class courseService
             "error_db"=>$error_db ?? '', //é para funcionar não testei ainda, funcionou em todos os outros deve seguir o padrão 
             "success"=>$success ?? ''
         ];
+    }
+
+    public function getCourseByProfessorId($id_professor): array | bool
+    {
+        return $this->courseModel->findByProfessorId($id_professor);
     }
 
 

@@ -74,4 +74,14 @@ class courseModel
         $stmt -> execute();
     }
 
+    public function findByProfessorId($id_professor): array | bool
+    {
+        $sql = "SELECT * FROM courses WHERE professor_id=:id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindParam(":id",$id_professor, PDO::PARAM_INT);
+        $stmt->execute();
+        $courseDados = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $courseDados;
+    }
+
 }

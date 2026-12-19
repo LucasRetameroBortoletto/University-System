@@ -48,7 +48,7 @@ class userModel
         $stmt->bindParam(":user_role", $user_role);
         $stmt->execute();
         $users = $stmt -> fetchAll(PDO::FETCH_ASSOC);
-        Return $users;
+        return $users;
     }
 
     public function findById($id): array | bool
@@ -69,7 +69,7 @@ class userModel
         $stmt = $this->conn->prepare($sql);
         $stmt->execute();
         $users = $stmt -> fetchAll(PDO::FETCH_ASSOC);
-        Return $users;
+        return $users;
     }
 
 

@@ -17,12 +17,12 @@ class enrollmentController extends Controller
     {
         $dados = $this->courseService->getCursos(); //Exibição de cursos {Apenas mostra, usado para o usuario se matricular tambem}
 
-        // bloqueando a opção de realizar matricula caso o usuario já estiver matriculado
-        // $checkUser = $this->enrollService->getIfStudentInMatricula($_SESSION['user_info']['id']);
-        // if($checkUser)
-        // {
-        //     $hide_enroll_user = true ;
-        // }
+        //bloqueando a opção de realizar matricula caso o usuario já estiver matriculado
+        $checkUser = $this->enrollService->getIfStudentInMatricula($_SESSION['user_info']['id']);
+        if($checkUser)
+        {
+            $hide_enroll_user = true ;
+        }
         
 
         $dadosView = [
@@ -93,9 +93,6 @@ class enrollmentController extends Controller
         ];
         $this->carregarTemplate('/enrollment/inscrever', $dadosView);
     }
-
-
-
 
 
 }

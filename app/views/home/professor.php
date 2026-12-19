@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>professor-home</title>
+</head>
+<body>
+    <h2>Area do professor</h2>
+
+    <nav>
+        <ul>
+            <li><a href="/acitivity/criarAtividade">Criar nova atividade</a></li>
+        </ul>
+    </nav>
+</body>
+</html>
