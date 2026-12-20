@@ -10,7 +10,7 @@
 
     <nav>
         <ul>
-            <li><a href="/acitivity/criarAtividade">Criar nova atividade</a></li>
+            <li><a href="/activity/criarAtividade">Criar nova atividade</a></li>
         </ul>
     </nav>
 </body>

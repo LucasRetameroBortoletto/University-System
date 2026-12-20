@@ -10,7 +10,7 @@ class activityController extends Controller
     public function __construct()
     {
         parent::__construct();
-        $this->activityService = new courseService();
+        $this->activityService = new activityService();
     }
 
     public function criarAtividade() //metodo para criar atividades
@@ -21,7 +21,9 @@ class activityController extends Controller
         $description = trim($description);
         $due_date = $_POST['due_date'] ?? '';
         $max_grade = $_POST['max_grade'] ?? '';
+        $file = $_FILES['file'] ?? '';
         
+
         $erros = [];
         //Toda essa etapa é feita pelo Service
         //validação dos campos --> retornar erros --> senão enviar para model --> caso de erros retorna os erros para o service, estes voltam para aqui e são despejados na página !=!=!= Erros do banco de dados são redirecionados para outra pagina e ficam armazenados em SESSION error_db (Tem que ser essa merda se não funciona sabe la deus pq)
@@ -30,9 +32,9 @@ class activityController extends Controller
         {   
             
             //verificar se professor realmente está vinculado a um curso, pega o id do course usa posteriormente para o resto do CRUD
-            $dados_user_curso = ['title'=>$title,'description'=>$description,'due_date'=>$due_date,'max_grade'=>$max_grade];
+            $dados_user_curso = ['title'=>$title,'description'=>$description,'due_date'=>$due_date,'max_grade'=>$max_grade, 'file'=>$file];
 
-            $result = $this->activityService->criarCurso($dados_user_curso);
+            $result = $this->activityService->criarAtividade($dados_user_curso);
 
             /*
             RF--> Verificar se professor possui algum curso vinculado
@@ -47,9 +49,10 @@ class activityController extends Controller
                 */
         }
 
-
-
-        $this->carregarTemplate('/activity/criar_atividade');
+        $dadosView = [
+            'erros'=>$result['erros'] ?? ''
+        ];
+        $this->carregarTemplate('/activity/criar_atividade', $dadosView);
 
     }
 

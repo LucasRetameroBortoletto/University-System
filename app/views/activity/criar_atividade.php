@@ -8,20 +8,22 @@
 <body>
     <h2>Area do professor - Criação de atividades</h2>
     <br>
-    <form method="POST" action="/acitivity/criarAtividade">
+    <form method="POST" action="/activity/criarAtividade">
         <label for="title">Titulo: </label>
-        <input type="text" name="title" id="title">
-        <label for="description">Descrição</label>
-        <textarea name="" id=""></textarea>
-        <label for="Prazo"></label>
+        <input type="text" name="title" id="title" required >
+        <label for="description">Descrição: </label>
+        <textarea name="description" id=""></textarea required >
+        <label for="Prazo">Prazo: </label>
+        <input type="datetime-local" name="due_date" required >
+        <label for="max_grade">Nota maxima: </label>
+        <input type="number" name="max_grade" value="100" required >
+        <br>
+        <label for="file">Material auxiliar / atividade:</label>
+        <input type="file" id="file">
+        <br>    
+
+        <button type="submit">Salvar</button>
     </form>
-    <!--
-    $title = $_POST['title'] ?? '';
-        $title = trim($title);
-        $description = $_POST['description'] ?? '';
-        $description = trim($description);
-        $due_date = $_POST['due_date'] ?? '';
-        $max_grade = $_POST['max_grade'] ?? '';
-    -->
+    <a href="/home/professor">Voltar para Home</a>
 </body>
 </html>

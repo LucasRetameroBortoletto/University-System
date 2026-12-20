@@ -7,7 +7,7 @@ class activityModel
     
     public function __construct()
     {
-        $this->conn = new Database::getConexao();
+        $this->conn = Database::getConexao();
     }
 
 
