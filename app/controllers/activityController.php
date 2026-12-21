@@ -72,6 +72,22 @@ class activityController extends Controller
         $this->carregarTemplate('/activity/exibir', $dadosView);
     }
 
+    public function detalhesAtividade($id)
+    {
+        $result = $this->activityService->getAtividadeById($id);  
+
+        if(!empty($result['erro_id']))
+        {
+            $dadosView = [
+                "erro_id"=>$result['erro_id']
+            ];
+        }else
+        {
+            $dadosView = $result;
+        }
+        $this->carregarTemplate('/activity/detalhesAtividade', $dadosView);
+    }
+
 
 
 }

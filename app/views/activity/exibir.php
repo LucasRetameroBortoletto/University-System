@@ -21,7 +21,7 @@
             <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
             <p>Nota maxima: <?= htmlspecialchars($c['max_grade']); ?></p>
             <br>
-            <a href="/activitity/detalhesAtividade/<?= htmlspecialchars($c['id']);?>">Ver atividade completo</a>
+            <a href="/activity/detalhesAtividade/<?= htmlspecialchars($c['id']);?>">Ver atividade completo</a>
             <hr>
         <?php endforeach; ?>
     <?php else: ?>

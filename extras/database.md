@@ -38,7 +38,7 @@ CREATE TABLE activities (
     course_id INTEGER REFERENCES courses(id) ON DELETE CASCADE NOT NULL,
     title VARCHAR(255) NOT NULL,
     description TEXT NOT NULL, 
-    due_date DATE DEFAULT NULL,
+    due_date TIMESTAMP DEFAULT NULL,
     max_grade NUMERIC(5,2) NOT NULL CHECK (max_grade > 0),
     created_at TIMESTAMP DEFAULT NOW()
 );

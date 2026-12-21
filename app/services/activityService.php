@@ -212,7 +212,7 @@ class activityService
             {
                 $erros[] = "Falha interna ao salvar o arquivo, aguarde alguns instantes";
             } else 
-            {
+            {   //renomeia após sanitização
                 $dados_user_curso['file'] = $filename;
 
                 try 
@@ -233,10 +233,43 @@ class activityService
     }
 
 
+    public function verificaAtividadeId($id)
+    { //Checa se o id está correto e é existentente no banco de dados neste caso (Tabela acitivities)
+        if(!filter_var($id, FILTER_VALIDATE_INT))
+        {
+            $erroId[] = "Tipo de id inválido";
+        }else 
+        {   
+            $curso=$this->activityModel->checkExistsById($id);
+            if($curso === false)
+            {
+                $erroId[] = "Não foi possivel encontrar o ID";
+            }
+        }
+        return $erroId ?? [];
+    }
+
+
+    //Traz os dados especificos de uma atividade pelo ID desta, a verificação do id enviado via GET é feita pelo metodo de cima (é pra ta em cima né, vai saber)
+    public function getAtividadeById($id)
+    {   
+        $check_id = $this->verificaAtividadeId($id);//check Id apenas retorna erros 
+        if(empty($check_id))
+        {
+            $dados_atividade = $this->activityModel->findById($id);
+            return $dados_atividade;
+        }else 
+        {
+            return [
+                'erro_id'=>$check_id
+            ];
+        }
+
+    }   
+
     public function getAtividades()
     {
         return $this->activityModel->findAll();
     }
-
 
 }

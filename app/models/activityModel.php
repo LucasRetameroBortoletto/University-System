@@ -33,4 +33,23 @@ class activityModel
         return $atvs;
     }
 
+    public function checkExistsById($id): bool
+    {
+        $sql = "SELECT EXISTS (SELECT 1 FROM activities WHERE id=:id)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
+        $check = (bool) $stmt -> fetchColumn();
+        return $check;
+    }
+
+    public function findById($id): array
+    {
+        $sql = "SELECT * FROM activities WHERE id=:id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> execute([':id'=>$id]);
+        $dados= $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $dados;
+    }
+
 }
