@@ -1,3 +1,5 @@
 /config/Database.php
 /uploads/activities/*
 /uploads/submissions/*
+!/uploads/activities/.gitkeep
+!/uploads/submissions/.gitkeep
