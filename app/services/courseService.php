@@ -164,7 +164,7 @@ class courseService
     public function getCursoById($id): array
     {//OBS: Sim essa á mesma função que checou o ID e que trouxe os dados do curso, que são usados em trecentos lugares diferentes. Alterar isso vai mexer em coisas que não quero voltar
         $erroId = [];
-        
+        $curso = [];
 
         if(!filter_var($id, FILTER_VALIDATE_INT))
         {

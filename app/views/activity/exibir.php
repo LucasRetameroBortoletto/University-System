@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>relatório de cursos</title>
+</head>
+<body>
+    <h2>Atividades</h2>
+    <a href="/home/student">Voltar Home</a>
+    <br>
+
+    <?php if(!empty($dados)): ?>
+        <?php foreach($dados as $c): ?>
+            <?php $data_created = new DateTime($c['created_at']) ?>
+            <?php $due_date = new DateTime($c['due_date']); ?>
+
+            <h3> <?= htmlspecialchars($c['title']); ?></h3>
+        
+            <p> Adicionada em: <?= htmlspecialchars($data_created->format('d/m/Y H:i'))?> || <strong> Data de conclusão: </strong><?= htmlspecialchars($due_date->format('d/m/Y H:i')); ?></p>
+            <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
+            <p>Nota maxima: <?= htmlspecialchars($c['max_grade']); ?></p>
+            <br>
+            <a href="/activitity/detalhesAtividade/<?= htmlspecialchars($c['id']);?>">Ver atividade completo</a>
+            <hr>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <h2>Pelo visto você não possui nenhuma atividade pendente</h2>
+    <?php endif; ?>
+</body>
+</html>

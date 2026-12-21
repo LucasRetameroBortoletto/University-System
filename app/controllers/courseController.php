@@ -136,6 +136,7 @@ class courseController extends Controller
     //Exibição completa dos cursos
     public function detalhesCurso($id) 
     {
+        $dadosView = [];
 
         if($_SERVER['REQUEST_METHOD'] === 'GET')
         {

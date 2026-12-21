@@ -11,7 +11,7 @@ class activityModel
     }
 
 
-    public function createActivity(array $dados_activity, int $course_id)
+    public function createActivity(array $dados_activity, int $course_id): void
     {
         $sql = "INSERT INTO activities (title,description,due_date,max_grade,file_url,course_id) VALUES (:title,:description, :due_date, :max_grade, :file_url, :course_id)";
         $stmt = $this->conn->prepare($sql);
@@ -24,5 +24,13 @@ class activityModel
         $stmt->execute();
     }
 
+    public function findAll(): array
+    {
+        $sql = "SELECT * FROM activities";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $atvs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $atvs;
+    }
 
 }

@@ -10,7 +10,7 @@
     <nav>
         <ul>
             <li><a href="/enrollment/matricula">Ver cursos</a></li>
-            <li><a href=""></a></li>
+            <li><a href="/activity/exibir">Ver atividades</a></li>
         </ul>
     </nav>
 </body>

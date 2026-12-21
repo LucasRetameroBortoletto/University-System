@@ -233,4 +233,10 @@ class activityService
     }
 
 
+    public function getAtividades()
+    {
+        return $this->activityModel->findAll();
+    }
+
+
 }

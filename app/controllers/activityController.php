@@ -64,6 +64,13 @@ class activityController extends Controller
     }
 
 
+    //Exibição das atividades para estudantes vinculados ao curso
+    public function exibir()
+    {
+        $dadosView = $this->activityService->getAtividades();
+
+        $this->carregarTemplate('/activity/exibir', $dadosView);
+    }
 
 
 
