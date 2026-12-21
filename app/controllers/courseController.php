@@ -33,13 +33,9 @@ class courseController extends Controller
 
             $result = ($this->courseService->criarCurso($dados));
 
-            if(!empty($result['erros']))
-            {
-                $erros = $result['erros'];
-            }
             if(!empty($result['success']))
             {
-                $success = $result['success'];
+                //apenas para zerar os inputs
                 $name_course='';$max_students='';$description='';
             }
             if(!empty($result['error_db']))
@@ -54,7 +50,7 @@ class courseController extends Controller
 
         $dadosView = [ 
             "professors"=>$professors,
-            "erros"=>$erros,
+            "erros"=>$result['erros'] ?? '',
             "success"=>$success,
             "name_course"=>$name_course,
             "max_students"=>$max_students, 
@@ -113,14 +109,6 @@ class courseController extends Controller
 
             $result = ($this->courseService->editarCurso($dados));
 
-            if(!empty($result['erros']))
-            {
-                $erros = $result['erros'];
-            }
-            if(!empty($result['success']))
-            {
-                $success = $result['success'];
-            }
             if(!empty($result['error_db']))
             {
                 header("Location: /error/error_db");
@@ -132,8 +120,8 @@ class courseController extends Controller
 
             $dadosView = [ 
             "professors"=>$professors,
-            "erros"=>$erros,
-            "success"=>$success ?? '',
+            "erros"=>$result['erros'] ?? '',
+            "success"=>$result['success'] ?? '',
             "name_course"=>$name_course,
             "max_students"=>$max_students, 
             "description"=>$description

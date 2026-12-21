@@ -24,17 +24,22 @@ class activityController extends Controller
         $file = $_FILES['file'] ?? '';
         
 
-        $erros = [];
         //Toda essa etapa é feita pelo Service
         //validação dos campos --> retornar erros --> senão enviar para model --> caso de erros retorna os erros para o service, estes voltam para aqui e são despejados na página !=!=!= Erros do banco de dados são redirecionados para outra pagina e ficam armazenados em SESSION error_db (Tem que ser essa merda se não funciona sabe la deus pq)
 
+        $dados_user_curso = ['title'=>$title,'description'=>$description,'due_date'=>$due_date,'max_grade'=>$max_grade, 'file'=>$file];
+
         if($_SERVER['REQUEST_METHOD'] === 'POST')
         {   
-            
-            //verificar se professor realmente está vinculado a um curso, pega o id do course usa posteriormente para o resto do CRUD
-            $dados_user_curso = ['title'=>$title,'description'=>$description,'due_date'=>$due_date,'max_grade'=>$max_grade, 'file'=>$file];
-
+    
             $result = $this->activityService->criarAtividade($dados_user_curso);
+
+            if(!empty($result['error_db']))
+            {
+                header("Location: /error/error_db");
+                $_SESSION['error_db'] = $result['error_db'];
+                exit();
+            }
 
             /*
             RF--> Verificar se professor possui algum curso vinculado
@@ -50,7 +55,9 @@ class activityController extends Controller
         }
 
         $dadosView = [
-            'erros'=>$result['erros'] ?? ''
+            'success'=>$result['success'] ?? '',
+            'erros'=>$result['erros'] ?? '',
+            'dados'=>$dados_user_curso ?? ''
         ];
         $this->carregarTemplate('/activity/criar_atividade', $dadosView);
 
