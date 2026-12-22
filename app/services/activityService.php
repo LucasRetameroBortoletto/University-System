@@ -171,7 +171,6 @@ class activityService
     }
 
 
-
     public function verificaAcessoAtividade($id)//Metodo para fazer as verificações. O download acontece após todas as verficações em outro metodo. Este tambem retorna o nome do arquivo caso nao falhar nas verificações
     {
         $user_id = $_SESSION['user_info']['id'];//capturando id do usuario

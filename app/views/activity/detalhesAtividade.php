@@ -26,6 +26,8 @@
 
             <a href="/activity/download/<?=htmlspecialchars($id);?>">Baixar material auxiliar</a>
             <br>
+            <a href="/submission/enviar/<?=htmlspecialchars($id)?>">Enviar atividade</a>
+            <br>
             <br>
 
     <?php endif; //Fim dos informações caso não exista erros?>

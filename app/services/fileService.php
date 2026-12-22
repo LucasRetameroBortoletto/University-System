@@ -114,7 +114,7 @@ class fileService
     {
         $filename = basename($filename); //garantindo que o nome do arquivo esteja limpo
 
-        $filepath = __DIR__ . "/../../uploads/{$path}/{$filename}"; //criando a rota para o arquivo, como todas as atividades estão nesta pasta, a uniac variavel a ser alterado é de fato o nome do arquivo
+        $filepath = __DIR__ . "/../../uploads/{$path}/{$filename}"; //criando a rota para o arquivo, como todas as atividades estão nesta pasta, a uniac variavel a ser alterado é de fato o nome do arquivo, agora tem que por a pasta main tambem 'cause yes. 
 
         if(!empty($filename) && file_exists($filepath))//É improvavel e não pensavel que a atividade não possua um material disponivel para download, mas apenas por precausao em caso do arquivo tenha sido deletado
         {
