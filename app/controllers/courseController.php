@@ -187,7 +187,7 @@ class courseController extends Controller
             
         }else 
         {
-            if($_SERVER['REQUEST_METHOD'] === 'GET')
+            if($_SERVER['REQUEST_METHOD'] !== 'POST')
             {
                 $erros[] = "Para excluir um curso, acesse exibição e clique em excluir";
             }

@@ -23,15 +23,16 @@
             <p> Adicionada em: <?= htmlspecialchars($data_created->format('d/m/Y H:i'))?> || <strong> Data de conclusão: </strong><?= htmlspecialchars($due_date->format('d/m/Y H:i')); ?></p>
             <p> Descrição: <?= htmlspecialchars($description); ?> </p>
             <p>Nota maxima: <?= htmlspecialchars($max_grade); ?></p>
-            <br>
 
-            <a href="/uploads/activities/<?= htmlspecialchars($file_url)?>">Baixar material auxiliar</a>
+            <a href="/activity/download/<?=htmlspecialchars($id);?>">Baixar material auxiliar</a>
+            <br>
             <br>
 
     <?php endif; //Fim dos informações caso não exista erros?>
 
 
-    <a href="/home/student">Voltar para home</a>
+    <a href="/home/student">Voltar para home </a>
+    <br>
     <a href="/activity/exibir">Voltar para atividades</a>
 </body>
 </html>

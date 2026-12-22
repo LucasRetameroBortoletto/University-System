@@ -56,4 +56,10 @@ class enrollService
     }
 
 
+    public function getInfoEnrollByUserId($id)
+    {
+        return $this->enrollModel->findInfoByUserId($id);
+    }
+
+
 }

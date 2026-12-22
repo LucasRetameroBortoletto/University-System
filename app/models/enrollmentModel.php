@@ -38,4 +38,13 @@ class enrollmentModel
         return $check;
     }
 
+    public function findInfoByUserId($id)
+    {
+        $sql = "SELECT * FROM enrollments WHERE student_id = :id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> execute([":id"=>$id]);
+        $dados = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $dados;
+    }
+
 }

@@ -4,11 +4,15 @@ class activityService
 {
     private $courseService;
     private $activityModel;
+    private $fileService;
+    private $enrollService;
 
     public function __construct()
     {
         $this->courseService = new courseService();
         $this->activityModel = new activityModel();
+        $this->enrollService = new enrollService();
+        $this->fileService = new fileService();
     }
 
 
@@ -71,114 +75,6 @@ class activityService
         return $erros;
     }
 
-
-
-    //metodo faz a validação completa do arquivo enviado retornando error_file
-    public function checkFile($file)
-    {
-        $erros = [];
-        // Verifica se há arquivos enviados antes de iniciar as validações
-        if (!empty($file))
-        {
-        
-            if($file['error'] !== UPLOAD_ERR_OK)
-            {
-                // Verifica se ocorreu algum erro nativo do PHP durante o upload
-                switch ($file['error'])
-                {
-                    case UPLOAD_ERR_PARTIAL:
-                        $erros[] = "Arquivo parcialmente baixado";
-                        break;
-                    case UPLOAD_ERR_EXTENSION:
-                        $erros[] = "O upload foi interrompido por uma extensão do PHP";
-                        break;
-                    case UPLOAD_ERR_NO_FILE:
-                        $erros[] = "Nenhum arquivo foi enviado";
-                        break;
-                    case UPLOAD_ERR_NO_TMP_DIR:
-                        $erros[] = "Pasta temporária não encontrada";
-                        break;
-                    case UPLOAD_ERR_CANT_WRITE:
-                        $erros[] = "Falha ao escrever o arquivo";
-                        break;
-                    default:
-                        $erros[] = "Erro inesperado ao enviar o arquivo";
-                        break;
-                }
-
-                return $erros;
-            }
-
-            // Valida se o tamanho do arquivo excede o limite de 2MB (2 * 1024 * 1024 bytes)
-            if ($file['size'] > 2097152)
-            {
-                $erros[] = "O arquivo ultrapassa 2MB";
-            }
-
-            // Obtém o tipo MIME real do arquivo usando o arquivo temporário (mais seguro que confiar no navegador)
-            $finfo = new finfo(FILEINFO_MIME_TYPE);
-            $real_mime_type = $finfo->file($file['tmp_name']);
-            
-            // Lista de tipos MIME permitidos (PDF, Office, JPEG e PNG)
-            $allowed_mime_type = [
-                'application/pdf',
-                'application/msword',
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                'application/vnd.ms-powerpoint',
-                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-                'application/vnd.ms-excel',
-                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                'image/jpeg',
-                'image/png',
-            ];
-
-            // Verifica se o tipo do arquivo está na lista de permitidos
-            if ($real_mime_type === false || !in_array($real_mime_type, $allowed_mime_type, true)) 
-            {
-            $erros[] = "Tipo de arquivo não permitido";
-            }
-                
-        }
-
-        // Retorna os erros acumulados (ou string vazia caso não haja erros)
-        return $erros ;
-    }
-
-//==========================================================================================
-
-    //Faz a sanitização do nome do arquivo e salva este em disco
-    public function save_file($file, string $subpasta)
-    {
-        // Separa o nome base e a extensão do arquivo original
-        $pathinfo = pathinfo($file['name']);
-        $base = $pathinfo['filename'];
-        // Remove/substitui caracteres especiais do nome para evitar problemas no caminho do servidor
-        $base = preg_replace("/[^\w-]/", "_", $base);
-        // Monta o nome sanitizado e define o caminho final de destino
-        $filename = $base . "." . $pathinfo["extension"] ?? '';
-        $destination = __DIR__ . "/../../uploads/{$subpasta}/{$filename}";
-        // Evita sobrescrever arquivos existentes adicionando um contador ao nome (ex: arquivo(1).pdf)
-        $i = 1;
-        while (file_exists($destination))
-        {
-            $filename = $base . "($i)." . $pathinfo['extension'];
-            $destination = __DIR__ . "/../../uploads/{$subpasta}/{$filename}";
-            $i++;
-        }
-        
-        // Move o arquivo da pasta temporária para o destino final
-        if(!move_uploaded_file($file['tmp_name'], $destination))
-        {
-            return false;
-        }else
-        {
-            return $filename;
-        }
-
-    }
-
-
-//=========================================================================
     public function criarAtividade($dados_user_curso)
     {   
         $erros = [];
@@ -190,7 +86,7 @@ class activityService
         $checkCampos = $this->verificaCampos($dados_user_curso);//Faz a verificação dos inputs de texto. A atribuição e validação do arquivo é feita pelo método seguinte
 
         //Fazer validação do arquivo enviado e retorna os erros
-        $checkFile = $this->checkFile($dados_user_curso['file']);
+        $checkFile = $this->fileService->checkFile($dados_user_curso['file']);
 
         //Capturando as validações (nice++)
         if($dados_curso === false)//PDO retorna false caso não encontre o id correspondente na tabela (logo ele nao está vinculado a um curso)
@@ -206,7 +102,7 @@ class activityService
         if (empty($erros)) {
 
             //try to save the file, if something went wrong the method returns false
-            $filename = $this->save_file($dados_user_curso['file'], 'activities');
+            $filename = $this->fileService->save_file($dados_user_curso['file'], 'activities');
 
             if($filename === false)
             {
@@ -267,9 +163,56 @@ class activityService
 
     }   
 
-    public function getAtividades()
+
+
+    public function getAtividades() //Busca todas as atividades no banco de dados 
     {
         return $this->activityModel->findAll();
     }
+
+
+
+    public function verificaAcessoAtividade($id)//Metodo para fazer as verificações. O download acontece após todas as verficações em outro metodo. Este tambem retorna o nome do arquivo caso nao falhar nas verificações
+    {
+        $user_id = $_SESSION['user_info']['id'];//capturando id do usuario
+
+        //verificando o id
+        $check_id = $this->verificaAtividadeId($id); //verifica_Id apenas retorna erros
+        if(!empty($check_id))
+        {
+            return [
+                "erro"=>$check_id
+            ];
+        }
+
+        //Verificando se a atividade é realmente do mesmo curso em que o usuario está matriculado
+        //pegando id do curso pelo id/informações da atividade
+        $atividade_dados = $this->activityModel->findById($id);
+        $curso_id_activity = $atividade_dados['course_id'];
+
+        if(!$this->enrollService->getIfStudentInMatricula($user_id))//Testando se o usuario está matriculado em um curso
+        {
+            return [
+                "erro"=>"Impossivel baixar uma atividade sem estar vinculado a um curso"
+            ];
+        }
+            
+        $enroll_dados = $this->enrollService->getInfoEnrollByUserId($user_id);
+        $curso_id_by_enroll = $enroll_dados['course_id'];
+        //capturando o id do curso pelas informações do usuario em sua matricula
+        if($curso_id_by_enroll != $curso_id_activity) //comparando se o curso da atividade é o mesmo curso em que o usuario se matriculou 
+        {
+            return [
+                "erro"=>"Parece que esse material não está disponivel no momento"
+            ];
+        }
+
+        //Se nao parar em nenhum verificação a função retorna o nome do arquivo
+        $filename = $atividade_dados['file_url'];
+        return [
+         "arquivo"=>$filename
+        ];
+    }
+
 
 }
