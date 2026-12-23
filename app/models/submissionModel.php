@@ -14,7 +14,7 @@ class submissionModel
 
     public function findAll(): array
     {
-        $sql = "SELECT * FROM submissions";
+        $sql = "SELECT s.*, u.name FROM submissions AS s INNER JOIN users AS u ON u.id = s.student_id";
         $stmt = $this->conn->prepare($sql);
         $stmt -> execute();
         $dados = $stmt -> fetchAll(PDO::FETCH_ASSOC);
@@ -43,6 +43,15 @@ class submissionModel
         $stmt -> bindParam(":file_url",$dados['file']);
         $stmt -> bindParam(":description",$dados['description']);
         $stmt -> execute();
+    }
+
+    public function findSubmission($id_student, $id_activity)
+    {
+        $sql = "SELECT * FROM submissions WHERE student_id=:student_id AND activities_id=:activities_id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> execute([":student_id"=>$id_student, ":activities_id"=>$id_activity]);
+        $dados = $stmt -> fetch(PDO::FETCH_ASSOC);
+        return $dados;
     }
 
 

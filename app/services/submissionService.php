@@ -5,6 +5,7 @@ class submissionService
     private $submissionModel;
     private $activityService;
     private $enrollService;
+    private $courseService;
     private $activityModel;
     private $fileService;
     public function __construct()
@@ -13,6 +14,7 @@ class submissionService
         $this->activityService = new activityService();
         $this->enrollService = new enrollService();
         $this->activityModel = new activityModel();
+        $this->courseService = new courseService();
         $this->fileService = new fileService();
     }
 
@@ -130,6 +132,63 @@ class submissionService
         ];
     }
 
+    public function getAll(): array
+    {
+        return $this->submissionModel->findAll();
+    }
+
+
+
+    public function verificaDownloadAlunoFile($id_atividade, $id_student)
+    {
+        $user_id = $_SESSION['user_info']['id'];//capturando id do usuario
+
+        //verificando o id
+        $check_id = $this->activityService->verificaAtividadeId($id_atividade); //verifica o tipo do id e se a atividade existe
+        if(!empty($check_id))
+        {
+            return [
+                "erro"=>$check_id
+            ];
+        }
+
+        //Capturando dados do curso do professor pelo id registrado na seção
+        $professor_curso_dados = $this->courseService->getCourseByProfessorId($user_id);
+
+        if($professor_curso_dados === false)
+        {
+            return [
+                "erro"=> "Impossivel baixar uma atividade sem pertencer a um curso"
+            ];
+        }
+
+        $id_curso_by_professor_id = $professor_curso_dados['id'];
+
+        $atividade_dados = $this->activityModel->findById($id_atividade);
+        $atividade_course_id = $atividade_dados['course_id'];
+
+        if($id_curso_by_professor_id !== $atividade_course_id)
+        {
+            return [
+                "erro"=>"Parece que essa entrega não pertence ao seu curso"
+            ];
+        }
+
+        $search_submission = $this->submissionModel->findSubmission($id_student, $id_atividade);
+        if($search_submission === false)
+        {
+            return [
+                "erro"=>"Verifique se essa entrega realmente existe"
+            ];
+        }
+
+        //Se nao parar em nenhum verificação a função retorna o nome do arquivo
+        $filename = $atividade_dados['file_url'];
+        return [
+         "arquivo"=>$filename
+        ];
+
+    }
     
 
 
