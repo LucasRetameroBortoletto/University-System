@@ -44,10 +44,10 @@ class submissionController extends Controller
 
     public function exibir() 
     {
-        $dadosView = [];
-        $dadosView = $this->submissionService->getAll();
+        $pendentes = ($_GET['filtro'] ?? 'NA') === 'NA';
+        $dadosView = $this->submissionService->getAll($pendentes);
         
-        $this->carregarTemplate('/submission/exibir',['dados' => $dadosView]);
+        $this->carregarTemplate('/submission/exibir',['dados' => $dadosView, 'filtro'=>$pendentes]);
     }
 
     public function download($id_atividade) //Rota para fazer o dowload da atividade, opção presente em detalhes da atividade como link <a>
@@ -66,7 +66,7 @@ class submissionController extends Controller
             }else 
             {
                 $filename = $result['arquivo'];
-                $result_download = $this->fileService->getDownloadFile($filename, 'activities');
+                $result_download = $this->fileService->getDownloadFile($filename, 'submissions');
 
                 if($result_download['erro'] == true)
                 {
@@ -96,24 +96,19 @@ class submissionController extends Controller
 
             $result = $this->submissionService->submitGrade($grade, $id_atividade, $id_student);
 
-            if(!empty($result['erro']))
-            {
-                $dadosView = [
-                    "erro"=>$result['erro']
-                ];
-            }else if(!empty($result['error_db']))
+            if(!empty($result['error_db']))
             {
                 header("Location: /error/error_db");
                 $_SESSION['error_db'] = $result['error_db'];
                 exit();
-            } else 
-            {
-                $dadosView = [
-                    "success"=>"Nota submetida com sucesso"
-                ];
             }
         }
 
+        $dadosView = [
+            "erro"=>$result['erro'] ?? '',
+            "grade"=>$grade,
+            "success"=> "Nota submetida com sucesso"
+        ];
         $this->carregarTemplate('/submission/devolutiva', $dadosView ?? '');
     }
 

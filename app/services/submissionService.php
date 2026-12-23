@@ -123,11 +123,11 @@ class submissionService
     }
 
 
-    public function getAll(): array //devolve todas as devolutivas
+    public function getAll(bool $pendentes): array //devolve todas as devolutivas
     {
         $professor_id = $_SESSION['user_info']['id'];
         $curso_dados = $this->courseService->getCourseByProfessorId($professor_id);
-        return $this->submissionModel->findAll($curso_dados['id']);
+        return $this->submissionModel->findAll($curso_dados['id'], $pendentes);
     }
 
 
@@ -223,6 +223,14 @@ class submissionService
         return ["entrega"=>$search_submission];
     }
     
+
+    public function validaSelect($filter_select)
+    {
+        if($filter_select !== 'NA' || $filter_select !== 'TD')
+        {
+            return true;
+        }
+    }
 
 
 

@@ -8,6 +8,14 @@
 <body>
     <h2>Atividades entregues</h2>
 
+    <form method="GET "action="/submission/exibir">
+    <label for="filter">Filtrar devolutivas </label>
+            <select name="filtro">
+                <option value="NA">Notas não atribuidas</option>
+                <option value="TD" <?= ($_GET['filtro'] ?? '') === 'TD' ? 'selected' : '' ?>>Todas</option>
+            </select>
+            <button type="submit">Filtrar</button>
+    </form>
 
     <?php if(empty($dados)): ?>
        <p>Parece que não ha nenhuma devolutiva</p>
