@@ -125,7 +125,9 @@ class submissionService
 
     public function getAll(): array //devolve todas as devolutivas
     {
-        return $this->submissionModel->findAll();
+        $professor_id = $_SESSION['user_info']['id'];
+        $curso_dados = $this->courseService->getCourseByProfessorId($professor_id);
+        return $this->submissionModel->findAll($curso_dados['id']);
     }
 
 

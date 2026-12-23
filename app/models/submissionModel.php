@@ -12,11 +12,11 @@ class submissionModel
         $this->conn = Database::getConexao();
     }
 
-    public function findAll(): array
+    public function findAll($course_id): array
     {
-        $sql = "SELECT s.*, u.name FROM submissions AS s INNER JOIN users AS u ON u.id = s.student_id";
+        $sql = "SELECT s.*, u.name FROM submissions AS s INNER JOIN users AS u ON u.id = s.student_id INNER JOIN activities AS a ON a.id = s.activities_id WHERE a.course_id = :course_id";
         $stmt = $this->conn->prepare($sql);
-        $stmt -> execute();
+        $stmt -> execute([":course_id"=>$course_id]);
         $dados = $stmt -> fetchAll(PDO::FETCH_ASSOC);
         return $dados;
     }
