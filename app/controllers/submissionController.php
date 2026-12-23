@@ -86,6 +86,37 @@ class submissionController extends Controller
         $this->carregarTemplate('/submission/download', $dadosView ?? '');
     }
 
+    public function devolutiva()
+    {
+        if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            $id_atividade = $_POST['id_atividade'];
+            $id_student = $_POST['id_student'];
+            $grade = $_POST['grade'];
+
+            $result = $this->submissionService->submitGrade($grade, $id_atividade, $id_student);
+
+            if(!empty($result['erro']))
+            {
+                $dadosView = [
+                    "erro"=>$result['erro']
+                ];
+            }else if(!empty($result['error_db']))
+            {
+                header("Location: /error/error_db");
+                $_SESSION['error_db'] = $result['error_db'];
+                exit();
+            } else 
+            {
+                $dadosView = [
+                    "success"=>"Nota submetida com sucesso"
+                ];
+            }
+        }
+
+        $this->carregarTemplate('/submission/devolutiva', $dadosView ?? '');
+    }
+
 
 
 }

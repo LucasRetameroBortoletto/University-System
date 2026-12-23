@@ -78,7 +78,7 @@ class submissionService
 
 
 
-    public function entrega($id, $dados)
+    public function entrega($id, $dados)//metodo responsavel pela feat dos alunos façam as entregas da atividade
     {
         $erros = [];
 
@@ -86,16 +86,6 @@ class submissionService
         
         $check_file = $this->fileService->checkFile($dados['file']);
 
-        if(!empty($check_submit))
-        {
-            
-            $erros[] = $check_submit;
-            
-        }else
-        if(!empty($check_file))
-        {
-            $erros[] = $check_file;
-        }
 
         $erros = array_merge(
             (array) ($check_submit['erro'] ?? []),
@@ -132,14 +122,60 @@ class submissionService
         ];
     }
 
-    public function getAll(): array
+
+    public function getAll(): array //devolve todas as devolutivas
     {
         return $this->submissionModel->findAll();
     }
 
 
+    public function verificaDownloadAlunoFile($id_atividade, $id_student)//Verifica o acesso do professor para baixar o arquivo e caso tenha sucesso devolve o filename da atividade
+    {
+        $acesso = $this->verificaAcessoProfessor($id_atividade, $id_student);
 
-    public function verificaDownloadAlunoFile($id_atividade, $id_student)
+        if(isset($acesso['erro']))
+        {
+            return $acesso;
+        }else
+        {
+            //Se nao parar em nenhum verificação a função retorna o nome do arquivo
+            $filename = $acesso['entrega']['file_url'];
+            return [
+            "arquivo"=>$filename
+        ];
+        }
+
+    }
+
+    public function submitGrade($grade, $id_atividade, $id_student)
+    {
+        //fazer verificação da nota
+
+        $acesso = $this->verificaAcessoProfessor($id_atividade, $id_student);
+
+        if(isset($acesso['erro']))
+        {
+            return $acesso;
+        }else
+        {
+            //Se nao parar em nenhuma verificação fazemos um update que na vdd é apenas uma atribuição da nota 
+            try
+            {
+                $this->submissionModel->gradeUpdate($grade, $id_atividade, $id_student);
+                return "Apenas parar de chorar"; //é literalmente isso, não tem erro
+            }catch(PDOException $e)
+            {
+                return [
+                    "error_db"=> "Erro: ". $e->getMessage()
+                ];
+            }
+        
+        }
+
+    }
+
+
+    private function verificaAcessoProfessor($id_atividade, $id_student)
     {
         $user_id = $_SESSION['user_info']['id'];//capturando id do usuario
 
@@ -182,12 +218,7 @@ class submissionService
             ];
         }
 
-        //Se nao parar em nenhum verificação a função retorna o nome do arquivo
-        $filename = $atividade_dados['file_url'];
-        return [
-         "arquivo"=>$filename
-        ];
-
+        return ["entrega"=>$search_submission];
     }
     
 

@@ -8,7 +8,6 @@
 <body>
     <h2>Atividades entregues</h2>
 
-    <?php var_dump($dados); ?>
 
     <?php if(empty($dados)): ?>
        <p>Parece que não ha nenhuma devolutiva</p>
@@ -20,8 +19,11 @@
             <p>Descrição: <?= htmlspecialchars($d['description']); ?></p>
             <a href="/submission/download/<?= htmlspecialchars($d['activities_id']);?>/?student=<?= $d['student_id'] ?>">Baixar envio</a>
 
-            <form action="/submission/submitGrade/<?= htmlspecialchars($d['activities_id']);?>" method="post">
-                <input type="number" required>
+            <form action="/submission/devolutiva/" method="post">
+                <label for="grade">Devolutiva da nota: </label>
+                <input type="number" id="grade" name="grade" required>
+                <input type="hidden" name="id_atividade" value="<?= htmlspecialchars($d['activities_id']);?>">
+                <input type="hidden" name="id_student" value="<?= htmlspecialchars($d['student_id']);?>">
                 <button type="submit">Atribuir</button>
             </form>
             <hr>

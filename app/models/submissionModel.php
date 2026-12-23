@@ -45,13 +45,25 @@ class submissionModel
         $stmt -> execute();
     }
 
-    public function findSubmission($id_student, $id_activity)
+    public function findSubmission($id_student, $id_activity): array
     {
         $sql = "SELECT * FROM submissions WHERE student_id=:student_id AND activities_id=:activities_id";
         $stmt = $this->conn->prepare($sql);
         $stmt -> execute([":student_id"=>$id_student, ":activities_id"=>$id_activity]);
         $dados = $stmt -> fetch(PDO::FETCH_ASSOC);
         return $dados;
+    }
+
+    public function gradeUpdate($grade,$id_atividade, $id_student):void
+    {
+        $sql = "UPDATE submissions SET grade = :grade WHERE student_id=:student_id AND
+        activities_id=:activities_id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> execute([
+            ":grade"=>$grade,
+            ":student_id"=>$id_student,
+            ":activities_id"=>$id_atividade
+        ]);
     }
 
 
