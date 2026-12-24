@@ -52,16 +52,37 @@ class Core
 
         if(!file_exists($caminho) || !method_exists($controller,$metodo))
         {
-            $controller = 'homeController';
-            $metodo = 'index';
+            if(isset($_SESSION['user_info']))
+            {
+                $user_role = $_SESSION['user_info']['user_role'];
+                header("Location: /home/{$user_role}");
+                exit();
+            }else
+            {
+                $controller = 'homeController';
+                $metodo = 'index';
+            }
         }
 
 
-        //verficação a ser implementada
-
-        $c = new $controller;
-        $c->{$metodo}($parametros);
-
+        if(Auth::verifyUser($controller, $metodo)) //verifica se o usuario esta autenticado e tem permissão para prosseguir em determinadas paginas
+        {
+            $c = new $controller; //instanciando a classe[esta é variavel, e muda dependendo da qual o usuario digitar]
+            $c->{$metodo}($parametros);
+        } else 
+        {
+            if(isset($_SESSION['user_info']))
+            {
+                $user_role = $_SESSION['user_info']['user_role'];
+                header("Location: /home/{$user_role}");
+                exit();
+            }else
+            {
+                header("Location: /user/login");
+                exit();
+            }
+        }
+    
 
     }
 
