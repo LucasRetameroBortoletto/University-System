@@ -170,4 +170,9 @@ class userController extends Controller
         $this->carregarTemplate('/user/alterarSenha', $dados);
     }
 
+    public function logout()
+    {
+        $this->carregarTemplate('/user/logout');
+    }
+
 }

@@ -12,6 +12,7 @@
             <li><a href="/enrollment/matricula">Ver cursos</a></li>
             <li><a href="/activity/exibir">Ver atividades</a></li>
             <li><a href="/user/alterarSenha">Alterar senha</a></li>
+            <li><a href="/user/logout">Logout</a></li>
         </ul>
     </nav>
 </body>

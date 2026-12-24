@@ -13,6 +13,7 @@
             <li><a href="/activity/criarAtividade">Criar nova atividade</a></li>
             <li><a href="/submission/exibir">Ver devoluções</a></li>
             <li><a href="/user/alterarSenha">Alterar senha</a></li>
+            <li><a href="/user/logout">Logout</a></li>
         </ul>
     </nav>
 </body>

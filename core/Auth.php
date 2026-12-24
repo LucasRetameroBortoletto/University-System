@@ -10,7 +10,7 @@ class Auth
         $public = [
             "homeController" => ["index"],
             "errorController" => ["error_db"],
-            "userController" => ["login", "cadastro"]
+            "userController" => ["login", "cadastro", "logout"]
         ];
 
         $public_student = [
@@ -18,7 +18,7 @@ class Auth
             "enrollmentController" => ["matricula", "inscrever"],
             "activityController" => ["exibir", "detalhesAtividade", "download"],
             "submissionController" => ["enviar"],
-            "userController" => ["alterarSenha"],
+            "userController" => ["alterarSenha", "logout"],
             "errorController" => ["error_db"]
         ];
 
@@ -26,13 +26,13 @@ class Auth
             "homeController" => ["professor"],
             "activityController" => ["criarAtividade"],
             "submissionController" => ["exibir", "download", "devolutiva"],
-            "userController" => ["alterarSenha"],
+            "userController" => ["alterarSenha", "logout"],
             "errorController" => ["error_db"]
         ];
 
         $public_admin = [
             "homeController" => ["admin"],
-            "userController" => ["cadastroAdmin", "alterarSenha"],
+            "userController" => ["cadastroAdmin", "alterarSenha", "logout"],
             "courseController" => ["criarCurso", "exibirCursos", "editarCurso", "detalhesCurso", "excluirCurso"],
             "errorController" => ["error_db"]
         ];
