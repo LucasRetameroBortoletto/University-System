@@ -138,4 +138,36 @@ class userController extends Controller
         $this->carregarTemplate('/user/cadastroAdmin', $dadosView);
     }
 
+
+        public function alterarSenha()
+    {
+        $senhaAtual = $_POST['senhaAtual'] ?? '';
+        $novaSenha1 = $_POST['novaSenha1'] ?? '';
+        $novaSenha2 =  $_POST['novaSenha2'] ?? '';
+        $erros = [];
+
+        if($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            $dados_user_password = [
+                'senhaAtual' => $senhaAtual,
+                'novaSenha1' => $novaSenha1,
+                'novaSenha2' => $novaSenha2
+            ];
+
+            $result = $this->service->changePassword($dados_user_password);
+
+            if(!empty($result['error_db']))
+            {
+                header("Location: /error/error_db");
+                $_SESSION['error_db'] = $result['error_db'];
+                exit();
+            }
+        }
+        $dados = [
+            "erros" => $result['erros'] ?? ''
+        ];
+
+        $this->carregarTemplate('/user/alterarSenha', $dados);
+    }
+
 }

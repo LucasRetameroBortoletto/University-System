@@ -53,7 +53,7 @@ class userModel
 
     public function findById($id): array | bool
     {
-        $sql = "SELECT id,name,user_role FROM users WHERE id=:id";
+        $sql = "SELECT id,name,user_role,password FROM users WHERE id=:id";
         $stmt = $this->conn->prepare($sql);
         $stmt -> bindParam(":id", $id);
         $stmt -> execute();
@@ -70,6 +70,16 @@ class userModel
         $stmt->execute();
         $users = $stmt -> fetchAll(PDO::FETCH_ASSOC);
         return $users;
+    }
+
+    public function changeUserInfo($id,$dados,string $tipo): void
+    //usado para alterar senha e nome de usuario, muda conforma o parametro $tipo
+    {
+        $sql = "UPDATE users SET ".$tipo." = :".$tipo." WHERE id = :id";
+        $stmt = $this->conn-> prepare($sql);
+        $stmt -> bindParam(":".$tipo ,$dados);
+        $stmt -> bindParam(":id",$id);
+        $stmt -> execute();
     }
 
 

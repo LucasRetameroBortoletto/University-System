@@ -185,4 +185,41 @@ class userService
         $user = $this->userModel->findById($id);
         return $user;
     }
+
+    public function changePassword($dados)
+    {       extract($dados);
+        
+            $userDados = $this->getUsersById($_SESSION['user_info']['id']);
+            $password = $userDados['password']; //captura a senha do usuario logado
+
+            if(!password_verify($senhaAtual, $password))
+            {
+                $erros[] = "Verifique a senha atual";
+            } elseif(mb_strlen($novaSenha1) < 5 || mb_strlen($novaSenha2) < 5)
+            {
+                $erros[] = "Nova senha deve ter ao minimo 5 caracteres";
+            }elseif($novaSenha1 !== $novaSenha2)
+            {
+                $erros[] = "Verifique novaSenha[#]";
+            }
+
+
+            if(empty($erros)) 
+            {
+                $hash_password = password_hash($novaSenha1, PASSWORD_DEFAULT);
+                try 
+                {
+                $this->userModel->changeUserInfo($_SESSION['user_info']['id'],$hash_password, 'password');
+                } catch (PDOException $e) 
+                {
+                    return $error_db = "Erro: " . $e ->getMessage();
+                }
+            }
+        
+        return  [
+            'erros' => $erros ?? '',
+            'error_db'=>$error_db ?? ''
+        ];
+
+    }
 }
