@@ -27,7 +27,6 @@
 
 > São cadastrados pela cordenação (Admin).
 ---
-> O professor pode remover alunos do curso.
 > Cada curso possui um limite de alunos 
 --- 
 - Possuem um curso/materia vinculados ao seu nome (1 por vez){--> administrado pela cordenação}
@@ -36,7 +35,6 @@
 - Podem atribuir prazos a atividades (após prazo bloqueada)
 - Podem ver atividades entregues pelos alunos
 - Podem add material auxiliar em atividades (arquivos)
-- Podem ver alunos aprovados / reprovados (média geral, todas as atividades possuem o mesmo peso)
 
 
 ### Admin 

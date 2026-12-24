@@ -30,8 +30,9 @@
             <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
             <p>Nota maxima: <?= htmlspecialchars($c['max_grade']); ?></p>
 
-                <?php if(!$c['grade'] != 'NULL' || !($c['grade'] !== 'null') || $_GET['filtro'] === 'AE'): ?>
+                <?php if(isset($_GET['filtro'])): if($_GET['filtro'] === 'AE'): ?>
                     <p><strong>Nota desta atividade: <?= htmlspecialchars($c['grade'] ?? 'Ainda não corrigido');?></strong></p>
+                <?php endif; ?>
                 <?php endif; ?>
             <a href="/activity/detalhesAtividade/<?= htmlspecialchars($c['id']);?>">Ver atividade completo</a>
             <hr>
