@@ -95,8 +95,7 @@ class submissionController extends Controller
             $grade = $_POST['grade'];
 
             $result = $this->submissionService->submitGrade($grade, $id_atividade, $id_student);
-
-            if(!empty($result['error_db']))
+            if(isset($result['error_db']))
             {
                 header("Location: /error/error_db");
                 $_SESSION['error_db'] = $result['error_db'];
@@ -113,6 +112,4 @@ class submissionController extends Controller
     }
 
 
-
 }
-

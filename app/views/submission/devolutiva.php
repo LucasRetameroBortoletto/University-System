@@ -8,9 +8,7 @@
 <body>
     <h2>Devolutiva das atividades</h2>
         <?php if(!empty($erro)): ?>
-        <?php foreach($erro as $e): ?>
-        <p><?= htmlspecialchars($e); ?></p>
-        <?php endforeach; ?>
+        <p><?= htmlspecialchars($erro); ?></p>
     <?php else:?>
         <p><?= htmlspecialchars($success); ?></p>
     <?php endif; ?>

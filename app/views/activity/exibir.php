@@ -9,6 +9,15 @@
     <h2>Atividades</h2>
     <a href="/home/student">Voltar Home</a>
     <br>
+    <form method="GET "action="/activity/exibir">
+    <label for="filter">Filtrar atividades</label>
+            <select name="filtro">
+                <option value="AP">Pendentes</option>
+                <option value="AE" <?= ($_GET['filtro'] ?? '') === 'AE' ? 'selected' : '' ?>>Entregues</option>
+            </select>
+            <button type="submit">Filtrar</button>
+    </form>
+    <br>
 
     <?php if(!empty($dados)): ?>
         <?php foreach($dados as $c): ?>
@@ -20,7 +29,9 @@
             <p> Adicionada em: <?= htmlspecialchars($data_created->format('d/m/Y H:i'))?> || <strong> Data de conclusão: </strong><?= htmlspecialchars($due_date->format('d/m/Y H:i')); ?></p>
             <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
             <p>Nota maxima: <?= htmlspecialchars($c['max_grade']); ?></p>
-            <br>
+                <?php if(!$c['grade'] != 'NULL' || !($c['grade'] !== 'null')): ?>
+                    <p><strong>Nota desta atividade: <?= $c['grade']; ?></strong></p>
+                <?php endif; ?>
             <a href="/activity/detalhesAtividade/<?= htmlspecialchars($c['id']);?>">Ver atividade completo</a>
             <hr>
         <?php endforeach; ?>

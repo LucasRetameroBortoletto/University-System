@@ -165,9 +165,14 @@ class activityService
 
 
 
-    public function getAtividades() //Busca todas as atividades no banco de dados 
+    public function getAtividades($pendentes) //Busca todas as atividades no banco de dados 
     {
-        return $this->activityModel->findAll();
+        $student_id = $_SESSION['user_info']['id'];
+
+        $course_dados = $this->enrollService->getInfoEnrollByUserId($student_id);
+        $course_id = $course_dados['course_id'];
+
+        return $this->activityModel->findAll($pendentes,$student_id,$course_id);
     }
 
 

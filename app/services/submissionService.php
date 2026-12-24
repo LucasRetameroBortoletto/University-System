@@ -127,6 +127,7 @@ class submissionService
     {
         $professor_id = $_SESSION['user_info']['id'];
         $curso_dados = $this->courseService->getCourseByProfessorId($professor_id);
+        
         return $this->submissionModel->findAll($curso_dados['id'], $pendentes);
     }
 
@@ -152,6 +153,19 @@ class submissionService
     public function submitGrade($grade, $id_atividade, $id_student)
     {
         //fazer verificação da nota
+
+        if(!filter_var($grade, FILTER_VALIDATE_INT, true))
+        {
+            return [
+                "erro"=>"Tipo de nota inválido, apenas numeros inteiros são permitidos"
+            ];
+        }
+        if($grade < 0 || $grade > 100)
+        {
+            return [
+                "erro"=>"A nota não pode ser maior que 100, nem menor que 0"
+            ];
+        }
 
         $acesso = $this->verificaAcessoProfessor($id_atividade, $id_student);
 

@@ -69,9 +69,11 @@ class activityController extends Controller
     //Exibição das atividades para estudantes vinculados ao curso
     public function exibir()
     {
-        $dadosView = $this->activityService->getAtividades();
+        $pendentes = ($_GET['filtro'] ?? 'AP') === 'AP';
+        $dadosView = $this->activityService->getAtividades($pendentes);
 
-        $this->carregarTemplate('/activity/exibir', $dadosView);
+
+        $this->carregarTemplate('/activity/exibir',['dados'=>$dadosView, 'pendentes'=>$pendentes,'devolutivas_notas'=>$devolutiva_notas ?? '']);
     }
 
     public function detalhesAtividade($id)

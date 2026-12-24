@@ -24,11 +24,18 @@ class activityModel
         $stmt->execute();
     }
 
-    public function findAll(): array
+    public function findAll($pendentes, $student_id, $course_id): array
     {
-        $sql = "SELECT * FROM activities";
+        $sql = "SELECT a.*,s.grade FROM activities AS a LEFT JOIN submissions AS s ON s.activities_id = a.id AND s.student_id = :student_id WHERE a.course_id = :course_id";
+        if($pendentes)
+        {
+            $sql .= " AND s.activities_id IS null";
+        }else
+        {
+            $sql .= " AND s.activities_id IS NOT NULL";
+        }
         $stmt = $this->conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute([":student_id" => $student_id, ":course_id" => $course_id]);
         $atvs = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return $atvs;
     }
