@@ -29,8 +29,9 @@
             <p> Adicionada em: <?= htmlspecialchars($data_created->format('d/m/Y H:i'))?> || <strong> Data de conclusão: </strong><?= htmlspecialchars($due_date->format('d/m/Y H:i')); ?></p>
             <p> Descrição: <?= htmlspecialchars(mb_strimwidth($c['description'], 0, 50, "...")); ?> </p>
             <p>Nota maxima: <?= htmlspecialchars($c['max_grade']); ?></p>
-                <?php if(!$c['grade'] != 'NULL' || !($c['grade'] !== 'null')): ?>
-                    <p><strong>Nota desta atividade: <?= $c['grade']; ?></strong></p>
+
+                <?php if(!$c['grade'] != 'NULL' || !($c['grade'] !== 'null') || $_GET['filtro'] === 'AE'): ?>
+                    <p><strong>Nota desta atividade: <?= htmlspecialchars($c['grade'] ?? 'Ainda não corrigido');?></strong></p>
                 <?php endif; ?>
             <a href="/activity/detalhesAtividade/<?= htmlspecialchars($c['id']);?>">Ver atividade completo</a>
             <hr>
